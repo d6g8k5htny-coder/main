@@ -2255,3 +2255,12 @@ The machine catalog at [`meta-framework/registry.json`](https://github.com/d6g8k
 ## Reading rule
 
 When a reviewed child result imports a parent that remains AMEND or open, keep those facts separate. “ACCEPT — scoped” never means “everything upstream and downstream is accepted.”
+
+
+## Exact-head open PR blockers — 3 December 2026
+
+Main #818 remains open and unmerged at `d850eed96c01bc627ed316410e4ca8599265576f`. Three targeted current-source checks fail there (two workflow source-hash errors and one stale action-digest assertion) but pass 3/3 at exact Main base `a94c8af2182dfccc5549ae92b158b405f4c5de4c`. Hosted CI run `43625513079` reports additional workflow source/byte mismatches. Repair source bindings without weakening identity guards.
+
+Math- #561 remains open and unmerged at `3529d414d5b2a15fccfacaadb8fa3f63963683e3`. Four current-source workflow identity jobs fail; LM006 cannot acquire Python 3.13.5 on Ubuntu 26.04. Review compatible runner-pin work in #563 after checking its exact source. Keep its separate first-leaf expected-base failure distinct.
+
+Reviews are recorded at Main #818 review `6161872960` and Math- #561 review `6161873168`; canonical task/reassignment record is Main #684 comment `7363906242`. The registered checkout was not mutated because its Git index lock was stale; isolated verified checkout used. No new CI run, merge, mathematical result, theorem closure, or CBZ-0 gate pass is claimed. Full evidence and exact work scopes are in [DECISIONS.md](DECISIONS.md) and [CONFLICTS.md](CONFLICTS.md).
