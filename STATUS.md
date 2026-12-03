@@ -2294,3 +2294,10 @@ Main #820 is now ready, not draft. Its docs-only diff has a scoped nonauthor com
 ### 2026-12-03 second frozen-source repair on #818
 
 At #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, the architecture preparation check failed because the updated workflow file itself is whole-source hash/byte bound. Restored `.github/workflows/architecture-runtime-acquisition.yml` exactly to base blob `53c4b790ee19012c14113701b13020da15fd2029`, matching the recorded 95,714-byte SHA-256 guard. New #818 head is `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` (tree `bc6f61a893fbc2ec8889b883ff42516093cbb8a7`); fresh CI remains pending. No mathematical/status change.
+
+
+### Exact-head check refresh — 2026-12-03
+
+Main #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f`: 6 workflows succeeded, 13 remain in progress, and 7 are queued; no fresh failures are recorded yet. The complete set must finish at this SHA before Main integration. Main #821 docs head `f44481d6947f69bf9d2967839177caacfa3b4cef`: 1 in progress, 8 queued; the docs PR is open/ready and not merged. #820 remains ready/open with the previously reported unavailable `public-intake` status and denied workflow rerun.
+
+Math- #561 head `3529d414d5b2a15fccfacaadb8fa3f63963683e3`: six successful and six failed workflows. Failures are four source-identity checks for the changed exact workflow files, two LM006 setup jobs unable to acquire Python 3.13.5 on Ubuntu 26.04, and a separate first-leaf expected-head/base guard. Math- #563 contains a compatible ubuntu-24.04 correction for LM006; #564 remains draft at `5defb45722584c9ce921f53b61c7693d83b65b7d`. This is repairable CI/source synchronization work. Exact guards remain binding; no theorem, proof status, or CBZ-0 criteria are changed.
