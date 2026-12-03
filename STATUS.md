@@ -2279,3 +2279,8 @@ The Math- #564 candidate now contains compatible #567 and #565 repairs at commit
 ### 2026-12-03 #818 branch composition
 
 Main #822's exact 14 hosted checks all completed successfully at `ba3f6315b08eda656b60de14a555cd4dc575a049`. It was then merged with expected-head guard into the #818 Dependabot branch; current #818 head is `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e`. Fresh CI on the composed #818 head includes 28 workflow runs and is still in progress/queued. #818 is not merged to Main. Prior failures at head `d850eed96c01bc627ed316410e4ca8599265576f` remain historical. No proof or CBZ criterion is advanced by this branch composition.
+
+
+### 2026-12-03 frozen-source repair on #818
+
+The composed #818 head `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e` exposed a frozen-byte guard failure in `reactor-v0-controls.yml`, caused by the setup-python pin update inside an immutable archived package. That workflow was restored exactly from base (`599838aa2f620ee2440ca11b15ca49406a246a35`, SHA-256 recorded in DECISIONS). New #818 head is `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`; fresh CI remains required before any Main merge. The remaining workflows were not weakened; no theorem or CBZ gate status changes.
