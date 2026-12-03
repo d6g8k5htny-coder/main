@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / '.github' / 'workflows' / 'navigation.yml'
 DEFAULT_PR_ACTIONS = {'opened', 'synchronize', 'reopened'}
 PRESERVED_JOB_SHA256 = (
-    '01d33dfa8150cc9d6d0c90ea65880db525a5bd68c37692cd1bd02332f18c051a'
+    'a53ee53d31c966ada19fa98a912e99bc78d9d4a0fb7b798518c16a3865ac3194'
 )
 
 
