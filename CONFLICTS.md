@@ -59,3 +59,10 @@ Do not use a conflict entry to hide a failing test or to mark an unrun gate gree
 - **Choice:** retain the exact source identity controls and update the dependent pins/hashes in a separate 10-file draft. This composes with the action update without weakening tests.
 - **Evidence:** focused local suites pass as recorded in DECISIONS.md. Hosted runs `47017257045`, `47017257055`, `47017257128`, `47017257039`, `47017257062`, and `47017257104` were still in progress at record time; completed component runs listed there were successful. Local Python 3.9/temp-path wrapper failures reproduced on exact base are not misattributed.
 - **Disposition:** await checks on the exact #822 head and technical review; no merge or mathematical disposition follows from staging this repair.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 correction and integration
+
+Correction: Main's actual formal source manifest is `formal/manifest.json`; an earlier scope line incorrectly named `formal/SOURCE_MANIFEST.json`. Preserve the original typo as history and use the tracked path going forward.
+
+Math- #567 and #565 were composed compatibly into #564. The exact merge candidate is `5defb45722584c9ce921f53b61c7693d83b65b7d` with tree `a7fc9f7b4ad770d021a857152bafa0dddd9e13e6`. #565 and #567 are reported merged; #564 remains open draft pending its exact-head replay, determinant-moment, and full-regression jobs (with landing and hypergraph complete). This mechanical composition does not expand the auditor's documented threat model: child-code access to and forgery of its environment nonce remains outside its protection.
