@@ -2289,3 +2289,8 @@ The composed #818 head `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e` exposed a froz
 ### 2026-12-03 #820 merge status
 
 Main #820 is now ready, not draft. Its docs-only diff has a scoped nonauthor comment and all nine exact-head regular workflows succeeded, but the required `public-intake` check is missing: the `pull_request_target` workflow run `47022321000` failed at startup without creating a job. The connected GitHub integration refused rerun (403: run cannot be retried), so the guarded merge returned 405 for missing required `public-intake`. PR remains open and unmerged. This routine service boundary is not a mathematical blocker and changes no theorem/CBZ status.
+
+
+### 2026-12-03 second frozen-source repair on #818
+
+At #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, the architecture preparation check failed because the updated workflow file itself is whole-source hash/byte bound. Restored `.github/workflows/architecture-runtime-acquisition.yml` exactly to base blob `53c4b790ee19012c14113701b13020da15fd2029`, matching the recorded 95,714-byte SHA-256 guard. New #818 head is `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` (tree `bc6f61a893fbc2ec8889b883ff42516093cbb8a7`); fresh CI remains pending. No mathematical/status change.
