@@ -2269,3 +2269,8 @@ Reviews are recorded at Main #818 review `6161872960` and Math- #561 review `616
 ### 2026-12-03 exact-head repair follow-up
 
 Main #818's source-bound workflow/action mismatches have a repair candidate in draft PR #822 at `ba3f6315b08eda656b60de14a555cd4dc575a049` (tree `794b304eb705a39b4252d6f855d74e66126b1d70`), directly based on #818's exact head. Affected local formal, current-site, navigation, node-status v1 and source-census controls passed in normal and optimized modes; the full federation and affected hosted checks had not all completed at recording time. The local Python 3.9.6 wrapper limitations and base-comparison results are in DECISIONS.md. #818 and Math-#561 remain open and unmerged; this engineering repair does not change proof status or establish CBZ-0.
+
+
+### 2026-12-03 integration update — Math- #564
+
+The Math- #564 candidate now contains compatible #567 and #565 repairs at commit `5defb45722584c9ce921f53b61c7693d83b65b7d` (tree `a7fc9f7b4ad770d021a857152bafa0dddd9e13e6`), with both source commits preserved as parents. GitHub reports #565 and #567 merged; #564 remains open draft. Its downstream replay, determinant-moment, and full regression hosted checks were still running at the recorded observation; the landing manifest and hypergraph checks completed successfully. The exact correction to the prior scope record is `formal/manifest.json` (not `formal/SOURCE_MANIFEST.json`). The bounded auditor is not a sandbox against hostile child code forging its environment channel. No theorem, global auditor, G7, or CBZ-0 closure is claimed. See the append-only DECISIONS entry.
