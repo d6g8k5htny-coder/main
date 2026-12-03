@@ -2264,3 +2264,8 @@ Main #818 remains open and unmerged at `d850eed96c01bc627ed316410e4ca8599265576f
 Math- #561 remains open and unmerged at `3529d414d5b2a15fccfacaadb8fa3f63963683e3`. Four current-source workflow identity jobs fail; LM006 cannot acquire Python 3.13.5 on Ubuntu 26.04. Review compatible runner-pin work in #563 after checking its exact source. Keep its separate first-leaf expected-base failure distinct.
 
 Reviews are recorded at Main #818 review `6161872960` and Math- #561 review `6161873168`; canonical task/reassignment record is Main #684 comment `7363906242`. The registered checkout was not mutated because its Git index lock was stale; isolated verified checkout used. No new CI run, merge, mathematical result, theorem closure, or CBZ-0 gate pass is claimed. Full evidence and exact work scopes are in [DECISIONS.md](DECISIONS.md) and [CONFLICTS.md](CONFLICTS.md).
+
+
+### 2026-12-03 exact-head repair follow-up
+
+Main #818's source-bound workflow/action mismatches have a repair candidate in draft PR #822 at `ba3f6315b08eda656b60de14a555cd4dc575a049` (tree `794b304eb705a39b4252d6f855d74e66126b1d70`), directly based on #818's exact head. Affected local formal, current-site, navigation, node-status v1 and source-census controls passed in normal and optimized modes; the full federation and affected hosted checks had not all completed at recording time. The local Python 3.9.6 wrapper limitations and base-comparison results are in DECISIONS.md. #818 and Math-#561 remain open and unmerged; this engineering repair does not change proof status or establish CBZ-0.
