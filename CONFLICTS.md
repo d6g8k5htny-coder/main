@@ -66,3 +66,8 @@ Do not use a conflict entry to hide a failing test or to mark an unrun gate gree
 Correction: Main's actual formal source manifest is `formal/manifest.json`; an earlier scope line incorrectly named `formal/SOURCE_MANIFEST.json`. Preserve the original typo as history and use the tracked path going forward.
 
 Math- #567 and #565 were composed compatibly into #564. The exact merge candidate is `5defb45722584c9ce921f53b61c7693d83b65b7d` with tree `a7fc9f7b4ad770d021a857152bafa0dddd9e13e6`. #565 and #567 are reported merged; #564 remains open draft pending its exact-head replay, determinant-moment, and full-regression jobs (with landing and hypergraph complete). This mechanical composition does not expand the auditor's documented threat model: child-code access to and forgery of its environment nonce remains outside its protection.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 integration checkpoint
+
+The identity-binding repair #822 passed all 14 hosted workflows on its exact head and was merged into the exact #818 Dependabot branch with expected-head guard. The combined branch head is now `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e`; 28 fresh hosted workflows are running/queued there. The source mismatch conflict remains unresolved for Main until that exact composed head passes applicable checks and is integrated. Prior #818 failures remain tied to the previous head. No proof or scientific classification changes.
