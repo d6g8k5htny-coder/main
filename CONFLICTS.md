@@ -41,3 +41,13 @@ constraints, chosen hierarchy branch, resolution, rationale, reversibility,
 evidence and any recovery route. Log the outcome before treating it as
 resolved. Turn recurring conflict classes into dated governance rules.
 Do not use a conflict entry to hide a failing test or to mark an unrun gate green.
+
+
+## C-CBZ-WORKFLOW-IDENTITY-20261203: action pin updates versus current-source bindings
+
+- **Layer and source cuts:** engineering/verification; Main base `a94c8af2182dfccc5549ae92b158b405f4c5de4c`, #818 head `d850eed96c01bc627ed316410e4ca8599265576f`; Math- base `dee08f4f4c984bfac0ee4ff289c87c677efb5ec9`, #561 head `3529d414d5b2a15fccfacaadb8fa3f63963683e3`.
+- **Positions:** Dependabot action updates provide current action revisions; source-bound workflow tests/manifests still bind old workflow bytes or action digests. Keeping either updated workflow or its stale binding produces disagreement.
+- **Observed conflict:** three targeted Main tests fail on #818 (two workflow hash errors and one action digest assertion) and pass 3/3 at exact base. Main hosted run `43625513079` shows additional current-source mismatches. Math- #561 jobs show four workflow identity mismatches; LM006 cannot acquire Python 3.13.5 on Ubuntu 26.04. Its first-leaf expected-base failure is independent.
+- **Resolution:** retain strict identity checks; revise bindings to match the verified current workflow source and action digest. Keep #818 and #561 unmerged until affected checks pass. Combine compatible #563 runner pin after exact-source review; track the first-leaf failure separately. Do not classify this administrative/source-sync work as mathematical quarantine.
+- **Actors and reassignment:** OpenAI GPT-6 Codex, chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, assigned one work cycle with exact scopes recorded in DECISIONS.md and Main #684 comment `7363906242`. PR reviews: Main #818 review `6161872960`; Math- #561 review `6161873168`.
+- **Reversibility:** update or revert only the listed source-binding records and compatible runner correction; retain the failing receipts and prior workflow pins. No remote mutation/merge or new test run is included here.
