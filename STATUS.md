@@ -2284,3 +2284,8 @@ Main #822's exact 14 hosted checks all completed successfully at `ba3f6315b08eda
 ### 2026-12-03 frozen-source repair on #818
 
 The composed #818 head `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e` exposed a frozen-byte guard failure in `reactor-v0-controls.yml`, caused by the setup-python pin update inside an immutable archived package. That workflow was restored exactly from base (`599838aa2f620ee2440ca11b15ca49406a246a35`, SHA-256 recorded in DECISIONS). New #818 head is `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`; fresh CI remains required before any Main merge. The remaining workflows were not weakened; no theorem or CBZ gate status changes.
+
+
+### 2026-12-03 #820 merge status
+
+Main #820 is now ready, not draft. Its docs-only diff has a scoped nonauthor comment and all nine exact-head regular workflows succeeded, but the required `public-intake` check is missing: the `pull_request_target` workflow run `47022321000` failed at startup without creating a job. The connected GitHub integration refused rerun (403: run cannot be retried), so the guarded merge returned 405 for missing required `public-intake`. PR remains open and unmerged. This routine service boundary is not a mathematical blocker and changes no theorem/CBZ status.
