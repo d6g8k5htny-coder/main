@@ -76,3 +76,8 @@ The identity-binding repair #822 passed all 14 hosted workflows on its exact hea
 ### C-CBZ-WORKFLOW-IDENTITY-20261203 frozen-source guard
 
 The composed #818 head failed the frozen Reactor V0 archive's exact-byte check after Dependabot altered its setup-python pin. Resolution: preserve the frozen workflow byte-for-byte from base and leave that one action at its prior revision inside the archived source. This is a source-integrity constraint; do not update its stored closure digest to legitimize a changed historical artifact. The exact guarded repair is #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, with fresh checks pending.
+
+
+### C-CBZ-DOCS-BOARD-POINTER-20261203 status blocker
+
+The verified docs-only update #820 is ready after nine regular checks pass and the scoped reviewer confirms its five-file boundary. Merge is blocked by required status `public-intake`; its `pull_request_target` run failed at startup (no job object), and the connected capability returned 403 refusing rerun. Preserve the PR as ready/open; do not route around this capability denial. This is a service/integration boundary, not a scientific or mathematical quarantine.
