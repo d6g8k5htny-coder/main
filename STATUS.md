@@ -2274,3 +2274,8 @@ Main #818's source-bound workflow/action mismatches have a repair candidate in d
 ### 2026-12-03 integration update — Math- #564
 
 The Math- #564 candidate now contains compatible #567 and #565 repairs at commit `5defb45722584c9ce921f53b61c7693d83b65b7d` (tree `a7fc9f7b4ad770d021a857152bafa0dddd9e13e6`), with both source commits preserved as parents. GitHub reports #565 and #567 merged; #564 remains open draft. Its downstream replay, determinant-moment, and full regression hosted checks were still running at the recorded observation; the landing manifest and hypergraph checks completed successfully. The exact correction to the prior scope record is `formal/manifest.json` (not `formal/SOURCE_MANIFEST.json`). The bounded auditor is not a sandbox against hostile child code forging its environment channel. No theorem, global auditor, G7, or CBZ-0 closure is claimed. See the append-only DECISIONS entry.
+
+
+### 2026-12-03 #818 branch composition
+
+Main #822's exact 14 hosted checks all completed successfully at `ba3f6315b08eda656b60de14a555cd4dc575a049`. It was then merged with expected-head guard into the #818 Dependabot branch; current #818 head is `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e`. Fresh CI on the composed #818 head includes 28 workflow runs and is still in progress/queued. #818 is not merged to Main. Prior failures at head `d850eed96c01bc627ed316410e4ca8599265576f` remain historical. No proof or CBZ criterion is advanced by this branch composition.
