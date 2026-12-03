@@ -51,3 +51,11 @@ Do not use a conflict entry to hide a failing test or to mark an unrun gate gree
 - **Resolution:** retain strict identity checks; revise bindings to match the verified current workflow source and action digest. Keep #818 and #561 unmerged until affected checks pass. Combine compatible #563 runner pin after exact-source review; track the first-leaf failure separately. Do not classify this administrative/source-sync work as mathematical quarantine.
 - **Actors and reassignment:** OpenAI GPT-6 Codex, chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, assigned one work cycle with exact scopes recorded in DECISIONS.md and Main #684 comment `7363906242`. PR reviews: Main #818 review `6161872960`; Math- #561 review `6161873168`.
 - **Reversibility:** update or revert only the listed source-binding records and compatible runner correction; retain the failing receipts and prior workflow pins. No remote mutation/merge or new test run is included here.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 follow-up — staged repair
+
+- **Source cut:** Main #818 `d850eed96c01bc627ed316410e4ca8599265576f`; repair PR #822 commit `ba3f6315b08eda656b60de14a555cd4dc575a049`, tree `794b304eb705a39b4252d6f855d74e66126b1d70`, directly based on #818 head.
+- **Choice:** retain the exact source identity controls and update the dependent pins/hashes in a separate 10-file draft. This composes with the action update without weakening tests.
+- **Evidence:** focused local suites pass as recorded in DECISIONS.md. Hosted runs `47017257045`, `47017257055`, `47017257128`, `47017257039`, `47017257062`, and `47017257104` were still in progress at record time; completed component runs listed there were successful. Local Python 3.9/temp-path wrapper failures reproduced on exact base are not misattributed.
+- **Disposition:** await checks on the exact #822 head and technical review; no merge or mathematical disposition follows from staging this repair.
