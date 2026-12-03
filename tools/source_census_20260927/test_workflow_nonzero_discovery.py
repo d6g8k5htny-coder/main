@@ -19,7 +19,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / '.github/workflows/source-census.yml'
 OLD_GIT_BLOB = '4c43edea2e0c277779305622853b691d77646d5d'
-NEW_GIT_BLOB = '0d01c1e23ebd0dd5c03423a999a99b68b6b8798d'
+NEW_GIT_BLOB = '920a9cb113bb50bfcfcdd8e79c4385a15bc84ac1'
 RUN_MARKER = '        run: |\n'
 OLD_BLOCK = (
     "python -B -S -m unittest discover -s tools/source_census_20260927 -p 'test_*.py' -v\n"
@@ -51,6 +51,11 @@ def source_blocks():
             not current.startswith('set -euo pipefail\n')):
         raise AssertionError('candidate no longer has exact two-mode discovery guard')
     original = prefix + RUN_MARKER + ''.join('          ' + line for line in OLD_BLOCK.splitlines(keepends=True))
+    prior_setup = 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97'
+    updated_setup = 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
+    if candidate.count(updated_setup) != 1 or candidate.count(prior_setup) != 0:
+        raise AssertionError('candidate setup-python pin differs')
+    original = original.replace(updated_setup, prior_setup, 1)
     if git_blob(original) != OLD_GIT_BLOB:
         raise AssertionError('reconstructed original workflow identity changed')
     return OLD_BLOCK, current

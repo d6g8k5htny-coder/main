@@ -33,7 +33,7 @@ PROTECTED = {
     "architecture/graph_artifact_readback.py": "c39ffd0fdcde1fd5f895c57df5f770a582918a8a",
     "tools/architecture_check_binding.py": "53ea34e4fffc1087770584744939904844a41cff",
     "tests/test_unittest_full_qualification.py": "2fe09abce9a8ef9356fd0af85780dcde75179386",
-    ".github/workflows/full-unittest-qualification.yml": "ff8226cdeea57ee2ddb41c58c8c93e644343557d",
+    ".github/workflows/full-unittest-qualification.yml": "f9f5b21402347395e58e16af42f7f51016001d61",
 }
 CORE_MEMBERS = {
     "source-before.json": 8 * MIB, "source-after.json": 8 * MIB,

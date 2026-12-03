@@ -571,7 +571,7 @@ class PublicationTests(unittest.TestCase):
     def test_workflow_has_pr_specific_concurrency_and_separate_metadata_handoff(self):
         raw = (ROOT / ".github/workflows/current-site.yml").read_text()
         self.assertIn("current-research-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'publish' }}", raw)
-        self.assertIn("actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0", raw)
+        self.assertIn("actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333", raw)
         deploy = raw.split("  deploy:\n", 1)[1]
         self.assertIn("contents: write", deploy)
         self.assertNotIn("pip install", deploy)
