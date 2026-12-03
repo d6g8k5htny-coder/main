@@ -81,3 +81,8 @@ The composed #818 head failed the frozen Reactor V0 archive's exact-byte check a
 ### C-CBZ-DOCS-BOARD-POINTER-20261203 status blocker
 
 The verified docs-only update #820 is ready after nine regular checks pass and the scoped reviewer confirms its five-file boundary. Merge is blocked by required status `public-intake`; its `pull_request_target` run failed at startup (no job object), and the connected capability returned 403 refusing rerun. Preserve the PR as ready/open; do not route around this capability denial. This is a service/integration boundary, not a scientific or mathematical quarantine.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 embedded whole-source guard
+
+The architecture runtime preparation workflow contains an exact whole-source identity guard over its own checked file. Its Dependabot action-pin change triggered the guard. Resolution: restore that workflow byte-for-byte to the exact base and retain the existing recorded hash/length; leave its old action pin in this source-bound workflow. Do not refresh the expected hash to legitimize changing an artifact that the guard treats as frozen. New #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` awaits fresh CI.
