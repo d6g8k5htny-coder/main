@@ -83,8 +83,8 @@ jobs:
           if os.environ["GITHUB_REPOSITORY"] != "d6g8k5htny-coder/main":
               raise ValueError("wrong native repository")
           relative = "tests/node_status_v2_controller.py"
-          expected_blob = "273f15392d0604816279c7503c21120a77f50c40"
-          expected_sha256 = "9c4149dfb2242811cfa6b37669f5e8b2579a897d4c84b0c32c3b69a96e297df0"
+          expected_blob = "ca8058a92f05f1a8bfc9bb4c5994f42b196db351"
+          expected_sha256 = "5991ef24675ea72eff1a834289e5b13f3d9ed654f094bb254f6834dcab469f33"
           expected_bytes = 27043
           def git(*arguments):
               environment = {key: value for key, value in os.environ.items()

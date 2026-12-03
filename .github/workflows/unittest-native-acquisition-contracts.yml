@@ -48,8 +48,8 @@ jobs:
           out = pathlib.Path(sys.argv[1]) / ("unittest-native-acquisition-contracts-" + mode + "-" + run_id + "-" + attempt)
           out.mkdir(mode=0o700, exist_ok=False)
           protected = {
-              ".github/workflows/full-unittest-qualification.yml": "ff8226cdeea57ee2ddb41c58c8c93e644343557d",
-              "tools/unittest_full_qualification.py": "02dc2f3222aaf3e3d4d024659fffff22d6fb5e66",
+              ".github/workflows/full-unittest-qualification.yml": "f9f5b21402347395e58e16af42f7f51016001d61",
+              "tools/unittest_full_qualification.py": "55ec1b032a877478d0a9be50b30ff7750866d24e",
               "tests/test_unittest_full_qualification.py": "2fe09abce9a8ef9356fd0af85780dcde75179386",
               "tests/test_unittest_native_acquisition.py": "210242d2fcb5a2045db035c9eed4fbee9d43dad0",
               ".github/workflows/research-architecture.yml": "69ad3b47537ab8e4f8936affa3e09fccbdcfd1e5",
