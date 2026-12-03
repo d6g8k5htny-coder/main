@@ -86,3 +86,8 @@ The verified docs-only update #820 is ready after nine regular checks pass and t
 ### C-CBZ-WORKFLOW-IDENTITY-20261203 embedded whole-source guard
 
 The architecture runtime preparation workflow contains an exact whole-source identity guard over its own checked file. Its Dependabot action-pin change triggered the guard. Resolution: restore that workflow byte-for-byte to the exact base and retain the existing recorded hash/length; leave its old action pin in this source-bound workflow. Do not refresh the expected hash to legitimize changing an artifact that the guard treats as frozen. New #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` awaits fresh CI.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 CI refresh
+
+At fresh exact heads, Main #818 `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` has 6 success, 13 in progress, and 7 queued; Main #821 `f44481d6947f69bf9d2967839177caacfa3b4cef` has one in progress and eight queued. Do not merge either on these incomplete observations. Math- #561 `3529d414d5b2a15fccfacaadb8fa3f63963683e3` has four stale workflow-source bindings, two unavailable Python 3.13.5 setup jobs, and a separate first-leaf expected-base failure. Keep the source identity guards strict, combine the compatible #563 runner correction only after exact base review, and fix the four bindings against current bytes. This is repairable engineering/source-bound CI work, not mathematical quarantine.
