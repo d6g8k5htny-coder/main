@@ -1916,3 +1916,18 @@ Root and independent source/document gates precede one fresh guarded candidate;
 actual fixed controls, mutation drivers, V1, Q9006 and fresh V2 remain unobserved.
 Reader9088 stays separate. No production/data/owner/schema/Graph/projection
 change, Ready/merge, current HTTP, G5, CBZ or scientific award. Scientific_effect NONE.
+
+
+## 2026-12-03 — Exact-head workflow PR reconciliation
+
+Source cut: Main base `a94c8af2182dfccc5549ae92b158b405f4c5de4c` / tree `22c061e09dc568d7cb7b90b1cbf3abeb1caa4a79`; Main #818 head `d850eed96c01bc627ed316410e4ca8599265576f`; Math- base `dee08f4f4c984bfac0ee4ff289c87c677efb5ec9`; Math- #561 head `3529d414d5b2a15fccfacaadb8fa3f63963683e3`.
+
+Decision: keep both action-update PRs unmerged at these exact heads. Their action identity/byte changes conflict with current-source workflow manifests and assertions. Repair current-source bindings without removing or weakening identity controls. Combine #563's runner pin with #561 only after checking exact source/base; keep #561's first-leaf expected-base failure as a distinct receipt. This is a repairable engineering conflict, not mathematical quarantine. Scientific status, proof classifications, and CBZ-0 gates are unchanged.
+
+Main #818 targeted tests `test_real_manifest_source_check`, `test_real_template_record_is_refused`, and `test_workflow_has_pr_specific_concurrency_and_separate_metadata_handoff` produced two source-hash errors and one stale action-digest assertion at the exact PR head; the same command passed 3/3 at exact base. Hosted CI run `43625513079` also reports source/byte mismatches for `formal-verification.yml`, `cbz-node-regression.yml`, a fixed nonzero-discovery candidate, and the current-site action pin.
+
+Math- #561 exact-head jobs report workflow identity mismatches for `torus-filtration.yml`, `d2-moment-bridge.yml`, `d2-atom-integral.yml`, and `d2-square-schur.yml`. LM006 reports Python 3.13.5 unavailable on selected Ubuntu 26.04; compatible runner correction is proposed in #563. The first-leaf expected-base failure is separate and is not attributed to the action updates.
+
+Reassignment: one work cycle to OpenAI GPT-6 Codex, chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`. Main #818 scope: `formal/SOURCE_MANIFEST.json`, `tests/test_formal_gate.py`, `tests/test_formal_workflow_shell.py`, `tests/test_current_site_publication.py`, `tests/test_navigation_workflow.py`, `tests/test_workflow_nonzero_discovery.py`, and exact node-status/full-qualification consumers identified by CI. Math- #561 scope: the four named workflow identity bindings and compatible #563 runner work. Reconcile before edits and run affected checks on the resulting exact source head.
+
+Evidence routes: Main #818 review `6161872960`; Math- #561 review `6161873168`; Main #684 task comment `7363906242`. The Main clone was isolated because the registered checkout's Git index lock was stale; no registered worktree or remote refs were mutated for this reconciliation. No CI rerun, merge, mathematical result, or new CBZ gate pass is claimed.
