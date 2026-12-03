@@ -71,3 +71,8 @@ Math- #567 and #565 were composed compatibly into #564. The exact merge candidat
 ### C-CBZ-WORKFLOW-IDENTITY-20261203 integration checkpoint
 
 The identity-binding repair #822 passed all 14 hosted workflows on its exact head and was merged into the exact #818 Dependabot branch with expected-head guard. The combined branch head is now `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e`; 28 fresh hosted workflows are running/queued there. The source mismatch conflict remains unresolved for Main until that exact composed head passes applicable checks and is integrated. Prior #818 failures remain tied to the previous head. No proof or scientific classification changes.
+
+
+### C-CBZ-WORKFLOW-IDENTITY-20261203 frozen-source guard
+
+The composed #818 head failed the frozen Reactor V0 archive's exact-byte check after Dependabot altered its setup-python pin. Resolution: preserve the frozen workflow byte-for-byte from base and leave that one action at its prior revision inside the archived source. This is a source-integrity constraint; do not update its stored closure digest to legitimize a changed historical artifact. The exact guarded repair is #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, with fresh checks pending.
