@@ -2301,3 +2301,14 @@ At #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, the architecture prepar
 Main #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f`: 6 workflows succeeded, 13 remain in progress, and 7 are queued; no fresh failures are recorded yet. The complete set must finish at this SHA before Main integration. Main #821 docs head `f44481d6947f69bf9d2967839177caacfa3b4cef`: 1 in progress, 8 queued; the docs PR is open/ready and not merged. #820 remains ready/open with the previously reported unavailable `public-intake` status and denied workflow rerun.
 
 Math- #561 head `3529d414d5b2a15fccfacaadb8fa3f63963683e3`: six successful and six failed workflows. Failures are four source-identity checks for the changed exact workflow files, two LM006 setup jobs unable to acquire Python 3.13.5 on Ubuntu 26.04, and a separate first-leaf expected-head/base guard. Math- #563 contains a compatible ubuntu-24.04 correction for LM006; #564 remains draft at `5defb45722584c9ce921f53b61c7693d83b65b7d`. This is repairable CI/source synchronization work. Exact guards remain binding; no theorem, proof status, or CBZ-0 criteria are changed.
+
+
+### 2026-12-05 exact-head integration refresh
+
+Main remains at `a94c8af2182dfccc5549ae92b158b405f4c5de4c`; Math- is now at merged commit `14f0821f519647fe97e99b626651aee56c5df7b5`. Master attachment #686 comment `6511339492` was revalidated at 36,617 bytes / SHA-256 `83ac6552fc6406e95213a1cfd6e8636095215e11aac6e3db473cd42c22275a8b`. The registered `research-main` Git metadata was unavailable, so verification used an isolated clone and this fact is recorded in DECISIONS.md.
+
+Math- #561 merged with expected-head guard at `14f0821f519647fe97e99b626651aee56c5df7b5`; all 13 hosted checks on its exact candidate `b9b6d13428b44dc2df9849f21aec295de1d39a04` succeeded. #563's compatible runner fix is included. This closes those specific workflow/source-identity blockers only; it is not proof closure.
+
+Main #818 exact head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` has 26/26 regular workflow successes, but `public-intake` run `47022654975` failed at startup with no job. Main #821 exact head `e62a9bbff2784cd901267a119b64dcbabcdd722d` has 9/9 regular workflow successes, but target run `47023442450` also failed at startup. Main #820's target startup failure and denied rerun `47022321000` are unchanged. Keep these Main PRs open/unmerged until the required trusted status exists; do not bypass repository protection.
+
+Math- #564 remains open, exact head `5defb45722584c9ce921f53b61c7693d83b65b7d`, with 5/5 hosted checks successful. Its standard merge was previously rejected because the candidate is stacked and requires the unavailable asynchronous endpoint; leave the PR ready/open for that capability handoff. Scientific status and CBZ-0 remain open.
