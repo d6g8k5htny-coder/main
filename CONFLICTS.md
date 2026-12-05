@@ -91,3 +91,10 @@ The architecture runtime preparation workflow contains an exact whole-source ide
 ### C-CBZ-WORKFLOW-IDENTITY-20261203 CI refresh
 
 At fresh exact heads, Main #818 `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` has 6 success, 13 in progress, and 7 queued; Main #821 `f44481d6947f69bf9d2967839177caacfa3b4cef` has one in progress and eight queued. Do not merge either on these incomplete observations. Math- #561 `3529d414d5b2a15fccfacaadb8fa3f63963683e3` has four stale workflow-source bindings, two unavailable Python 3.13.5 setup jobs, and a separate first-leaf expected-base failure. Keep the source identity guards strict, combine the compatible #563 runner correction only after exact base review, and fix the four bindings against current bytes. This is repairable engineering/source-bound CI work, not mathematical quarantine.
+
+
+### C-CBZ-INTAKE-STARTUP-20261205
+
+Exact heads at observation: Main #818 `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f`, #821 `e62a9bbff2784cd901267a119b64dcbabcdd722d`, and #820 `99cc443753324722837ec20d447fc18d341a6340`. Each has successful regular checks on its own exact PR head (#818 26, #821 9, #820 9), while the required trusted `public-intake` target startup-failed (#818 run `47022654975`; #821 `47023442450`; #820 `47022321000`). The #820 retry was already denied by the connected integration. Preserve these as service/integration blockers; no reroute or bypass.
+
+Math- #561's immutable source records and LM006 runner issues were repaired with compatible #563 work and exact checks; expected-head merge succeeded as `14f0821f519647fe97e99b626651aee56c5df7b5`. This closes the identified workflow-CI conflict only. Math- #564's 5 exact-head workflows passed but its stacked-merge endpoint requires unavailable async capability; retain open as a routine integration handoff. No mathematical quarantine and no theorem/CBZ closure follows.
