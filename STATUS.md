@@ -2312,3 +2312,12 @@ Math- #561 merged with expected-head guard at `14f0821f519647fe97e99b626651aee56
 Main #818 exact head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` has 26/26 regular workflow successes, but `public-intake` run `47022654975` failed at startup with no job. Main #821 exact head `e62a9bbff2784cd901267a119b64dcbabcdd722d` has 9/9 regular workflow successes, but target run `47023442450` also failed at startup. Main #820's target startup failure and denied rerun `47022321000` are unchanged. Keep these Main PRs open/unmerged until the required trusted status exists; do not bypass repository protection.
 
 Math- #564 remains open, exact head `5defb45722584c9ce921f53b61c7693d83b65b7d`, with 5/5 hosted checks successful. Its standard merge was previously rejected because the candidate is stacked and requires the unavailable asynchronous endpoint; leave the PR ready/open for that capability handoff. Scientific status and CBZ-0 remain open.
+
+
+### 2026-12-09 current federation coordination correction
+
+The Main #695 foundation umbrella is superseded: it closed unmerged with an explicit dormant disposition (comment 6672733350); replacement #760 merged as `04989724b5142f8eea8d41946d0367d0372d845a`. The #695 history remains recoverable, but it is no longer the active integration vehicle.
+
+Candidate-state consumer intake: source thread `01a11c48-e9e4-7113-a03f-24b2155da25e` reports builder `01a189e4` could not execute due environment recovery failure, leaving no source, branch, or tests. Its proposed integration point overlaps only an action-pin update in Main #818 `navigation.yml`. The source-preserving decision and task disposition are recorded in DECISIONS.md / CONFLICTS.md; the proposed feature remains unassigned and no code is claimed.
+
+Main #818 stays open because required status protection is unresolved: 26 regular workflows pass, but the API reports 48/51 check-runs successful, 3 skipped, combined status pending/empty, and mergeable_state blocked; three `public-intake` startup failures have no job objects. Main #820 at `4542d7a...` and #821 at `ef6800a...` each have 9/9 regular workflows successful but their required `public-intake` run is startup-failed. Math- #561 integration is complete at `14f0821f519647fe97e99b626651aee56c5df7b5`; Math- #564 remains a service-capability integration handoff (sync stacked merge denied; repository auto-merge disabled). No scientific status or CBZ-0 completion is established.
