@@ -35,13 +35,22 @@ def _pairs_no_duplicates(pairs):
     return result
 
 
-def load_json(path: Path):
+def _parse_json_bytes(data: bytes, label: str):
     try:
-        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_pairs_no_duplicates,
+        return json.loads(data.decode("utf-8"), object_pairs_hook=_pairs_no_duplicates,
                           parse_constant=_reject_constant)
     except AdmissionError:
         raise
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise AdmissionError(f"cannot parse strict UTF-8 JSON {label}: {exc}") from exc
+
+
+def load_json(path: Path):
+    try:
+        return _parse_json_bytes(path.read_bytes(), str(path))
+    except AdmissionError:
+        raise
+    except OSError as exc:
         raise AdmissionError(f"cannot read strict UTF-8 JSON {path}: {exc}") from exc
 
 
@@ -86,6 +95,16 @@ def _git(root: Path, *args) -> str:
     return result.stdout.strip()
 
 
+def _git_blob(root: Path, commit: str, relative: str, label: str) -> bytes:
+    path = _safe_relative(relative, label)
+    try:
+        result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path.as_posix()}"],
+                                check=True, capture_output=True, timeout=15)
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise AdmissionError(f"{label} is absent from the candidate Git tree: {relative}") from exc
+    return result.stdout
+
+
 def _exact_keys(value, expected, label):
     _require(isinstance(value, dict), f"{label} must be an object")
     _require(set(value) == set(expected), f"{label} has missing or unknown fields")
@@ -99,7 +118,7 @@ def _hash_binding(root: Path, value, label):
     return value
 
 
-def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target):
+def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, root, candidate):
     _require(isinstance(report, dict), "G12 report must be an object")
     _require(report.get("manifest_sha256") == manifest_sha, "G12 report binds a different manifest")
     module_hashes = report.get("module_sha256")
@@ -111,9 +130,23 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target):
                                    for path, digest in module_hashes.items()),
              "G12 report includes source hashes not bound by the formal manifest")
     declared_modules = manifest.get("source_modules")
-    if declared_modules is not None:
-        _require(isinstance(declared_modules, list) and set(module_hashes) == set(declared_modules),
-                 "G12 source-module coverage differs from the formal manifest")
+    _require(isinstance(declared_modules, list) and declared_modules
+             and all(isinstance(path, str) for path in declared_modules)
+             and len(set(declared_modules)) == len(declared_modules)
+             and set(module_hashes) == set(declared_modules),
+             "G12 source-module coverage differs from the complete formal manifest")
+    for path in declared_modules:
+        _safe_relative(path, "G12 source module")
+        digest = module_hashes.get(path)
+        _require(isinstance(digest, str) and HEX64.fullmatch(digest)
+                 and manifest_files.get(path) == digest,
+                 "G12 source-module hash differs from the formal manifest: " + path)
+        committed_bytes = _git_blob(root, candidate, path, "G12 source module")
+        _require(_digest(committed_bytes) == digest,
+                 "G12 source-module hash differs from the candidate Git blob: " + path)
+        working_path = _resolve_no_symlink(root, path, "G12 source module")
+        _require(working_path.read_bytes() == committed_bytes,
+                 "G12 source module differs from the candidate worktree: " + path)
     rows = report.get("per_target")
     counts = report.get("status_counts")
     targets = report.get("targets")
@@ -134,9 +167,11 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target):
     top_sampling = report.get("sampling")
     _require(isinstance(top_sampling, dict) and isinstance(top_sampling.get("seed"), int)
              and not isinstance(top_sampling.get("seed"), bool)
-             and isinstance(top_sampling.get("samples"), int) and top_sampling["samples"] > 0,
+             and isinstance(top_sampling.get("samples"), int) and not isinstance(top_sampling.get("samples"), bool)
+             and top_sampling["samples"] > 0,
              "G12 randomized harness configuration is absent or empty")
-    _require(report.get("unregistered_theorems", []) == [], "G12 reports unregistered theorems")
+    _require("unregistered_theorems" in report and report["unregistered_theorems"] == [],
+             "G12 omits or reports unregistered theorems")
     manifest_targets = manifest.get("targets", [])
     _require(all(isinstance(item, dict) and isinstance(item.get("name"), str)
                  and isinstance(item.get("module"), str) for item in manifest_targets),
@@ -152,8 +187,10 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target):
         if row["status"] == "CORROBORATED":
             sampling = row.get("sampling")
             _require(isinstance(sampling, dict) and isinstance(sampling.get("seed"), int)
-                     and isinstance(sampling.get("accepted"), int) and sampling["accepted"] > 0
-                     and isinstance(sampling.get("draws"), int) and sampling["draws"] >= sampling["accepted"],
+                     and not isinstance(sampling.get("seed"), bool)
+                     and isinstance(sampling.get("accepted"), int) and not isinstance(sampling.get("accepted"), bool)
+                     and sampling["accepted"] > 0 and isinstance(sampling.get("draws"), int)
+                     and not isinstance(sampling.get("draws"), bool) and sampling["draws"] >= sampling["accepted"],
                      f"G12 has empty or invalid randomized samples: {name}")
     row = rows.get(target)
     _require(isinstance(row, dict) and row.get("module") == source_path and row.get("status") in STATUSES,
@@ -229,6 +266,8 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
              and isinstance(candidate_tree, str) and HEX40.fullmatch(candidate_tree),
              "base or candidate tree identity is malformed")
     _require(_git(root, "rev-parse", "HEAD") == candidate, "worktree HEAD is not the proposed candidate commit")
+    _require(not _git(root, "status", "--porcelain", "--untracked-files=all"),
+             "candidate worktree is dirty or contains untracked files")
     _require(_git(root, "rev-parse", base + "^{tree}") == base_tree, "base tree identity differs from the commit")
     _require(_git(root, "rev-parse", candidate + "^{tree}") == candidate_tree,
              "candidate tree identity differs from the commit")
@@ -250,11 +289,14 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
     manifest_path = _resolve_no_symlink(root, manifest_ref["path"], "manifest")
     receipt_path = _resolve_no_symlink(evidence_root, receipt_ref["path"], "kernel receipt")
     report_path = _resolve_no_symlink(evidence_root, report_ref["path"], "G12 report")
-    _require(_digest(source_path.read_bytes()) == source_ref["sha256"], "theorem source SHA-256 mismatch")
-    manifest_bytes = manifest_path.read_bytes()
+    source_bytes = _git_blob(root, candidate, source_ref["path"], "theorem source")
+    _require(_digest(source_bytes) == source_ref["sha256"], "theorem source SHA-256 mismatch")
+    _require(source_path.read_bytes() == source_bytes, "theorem source worktree bytes differ from candidate Git blob")
+    manifest_bytes = _git_blob(root, candidate, manifest_ref["path"], "formal manifest")
     manifest_sha = _digest(manifest_bytes)
     _require(manifest_sha == manifest_ref["sha256"], "manifest SHA-256 mismatch")
-    manifest = load_json(manifest_path)
+    _require(manifest_path.read_bytes() == manifest_bytes, "formal manifest worktree bytes differ from candidate Git blob")
+    manifest = _parse_json_bytes(manifest_bytes, manifest_ref["path"])
     _require(isinstance(manifest, dict) and isinstance(manifest.get("files"), dict)
              and isinstance(manifest.get("targets"), list), "formal manifest lacks files or targets")
     _require(manifest["files"].get(source_ref["path"]) == source_ref["sha256"],
@@ -265,7 +307,8 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
     for path, ref, label in ((receipt_path, receipt_ref, "kernel receipt"), (report_path, report_ref, "G12 report")):
         _require(_digest(path.read_bytes()) == ref["sha256"], label + " SHA-256 mismatch")
     report = load_json(report_path)
-    _check_g12(report, manifest_sha, manifest, source_ref["path"], source_ref["sha256"], target)
+    _check_g12(report, manifest_sha, manifest, source_ref["path"], source_ref["sha256"], target,
+               root, candidate)
     receipt = load_json(receipt_path)
     _check_receipt(receipt, manifest_sha, candidate, repository,
                    [item["name"] for item in manifest["targets"]], evidence_root)

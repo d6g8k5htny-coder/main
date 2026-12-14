@@ -77,3 +77,8 @@ These synthetic tests qualify only local behavior of this component. No actual C
 3. Integration into the actual CLOSED transition route only after exact workflow/source ownership and required gate bindings are established.
 4. The broad empirical fuzzing harness, dynamic semantic federation crawler, GOVERNANCE documentation and explicit G0–G11 binding.
 5. Full active-repository coverage and one same-pass final G0–G11 run for CBZ-0.
+
+
+## Exact-head review correction — 2026-12-14
+
+A review at head `cf835091f28b8743e8a3c0c06363650e1598351e` reproduced a false positive: an untracked source module and worktree-only manifest/report row could receive `EVIDENCE_COMPLETE_FOR_REVIEW_ONLY` while the candidate commit tree did not contain that module. The original checker read the manifest and target bytes from the mutable worktree and compared non-target module hashes only to manifest declarations. The repair binds manifest and every declared source-module digest to blobs in the candidate commit, requires the candidate worktree to be clean and identical for those files, and requires explicit empty `unregistered_theorems` output. New adverse tests cover a dirty worktree, a non-target source hash that disagrees with the candidate blob, and an omitted unregistered-theorem field. This remains a local review helper, not a certifying auditor or transition gate.

@@ -58,6 +58,7 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
             "sampling": {"seed": 41, "samples": 128, "admit_corroborated": True},
             "selftest": {"Theorem.lean": {"theorems": 1, "control_passed": True, "mutants": 1, "killed": 1, "survivors": [], "weakenings": 0, "weakenings_rejected": [], "harness_ok": True}},
             "declared_controls": {"false-bound": {"class": "statement", "theorem": "Demo.bound", "status": "FAIL"}},
+            "unregistered_theorems": [],
             "exit_code": 0,
         }
         self.write_evidence("g12.json", self.report)
@@ -115,6 +116,53 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
         self.assertEqual(result["decision"], "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY")
         self.assertFalse(result["may_close"])
 
+
+    def test_dirty_candidate_worktree_blocks_transition(self):
+        (self.root / "Untracked.lean").write_bytes(b"uncommitted source\n")
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_non_target_module_hash_must_match_candidate_git_blob(self):
+        helper_bytes = b"actual helper in candidate tree\n"
+        claimed_bytes = b"different helper claimed by manifest\n"
+        (self.root / "Helper.lean").write_bytes(helper_bytes)
+        manifest = json.loads((self.root / "manifest.json").read_text())
+        manifest["files"]["Helper.lean"] = sha(claimed_bytes)
+        manifest["source_modules"].append("Helper.lean")
+        (self.root / "manifest.json").write_text(json.dumps(manifest, sort_keys=True) + "\n")
+        subprocess.run(["git", "-C", str(self.root), "add", "Helper.lean", "manifest.json"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "commit", "-qm", "candidate with stale helper manifest"], check=True)
+        self.candidate_commit = self.git("rev-parse", "HEAD")
+        self.candidate_tree = self.git("rev-parse", "HEAD^{tree}")
+        manifest_bytes = (self.root / "manifest.json").read_bytes()
+        self.report["manifest_sha256"] = sha(manifest_bytes)
+        self.report["module_sha256"]["Helper.lean"] = sha(claimed_bytes)
+        self.report["selftest"]["Helper.lean"] = {
+            "harness_ok": True, "control_passed": True, "mutants": 1, "killed": 1,
+            "survivors": [], "weakenings_rejected": [],
+        }
+        self.write_evidence("g12.json", self.report)
+        receipt = json.loads((self.evidence / "kernel.json").read_text())
+        receipt["checked_commit"] = self.candidate_commit
+        receipt["manifest_sha256"] = self.report["manifest_sha256"]
+        self.write_evidence("kernel.json", receipt)
+        self.payload["candidate_commit"] = self.candidate_commit
+        self.payload["candidate_tree"] = self.candidate_tree
+        self.payload["manifest"]["sha256"] = self.report["manifest_sha256"]
+        self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_unregistered_theorems_field_is_required(self):
+        self.report.pop("unregistered_theorems")
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
     def test_empty_oracle_coverage_blocks_closed_transition(self):
         self.report["status_counts"] = {}
         self.report["per_target"] = {}
@@ -129,6 +177,18 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
         self.report["status_counts"] = {"PASS": 1, "UNSUPPORTED": 1}
         self.report["targets"] = 2
         self.report["per_target"]["Demo.unsupported"] = {"module": "Theorem.lean", "status": "UNSUPPORTED"}
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+
+    def test_boolean_sampling_counts_are_not_accepted_as_integers(self):
+        row = self.report["per_target"]["Demo.bound"]
+        row["status"] = "CORROBORATED"
+        row["sampling"] = {"seed": True, "accepted": True, "draws": True}
+        self.report["status_counts"] = {"CORROBORATED": 1}
         self.write_evidence("g12.json", self.report)
         self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
         self.write_record()
