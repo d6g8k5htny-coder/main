@@ -82,3 +82,16 @@ These synthetic tests qualify only local behavior of this component. No actual C
 ## Exact-head review correction — 2026-12-14
 
 A review at head `cf835091f28b8743e8a3c0c06363650e1598351e` reproduced a false positive: an untracked source module and worktree-only manifest/report row could receive `EVIDENCE_COMPLETE_FOR_REVIEW_ONLY` while the candidate commit tree did not contain that module. The original checker read the manifest and target bytes from the mutable worktree and compared non-target module hashes only to manifest declarations. The repair binds manifest and every declared source-module digest to blobs in the candidate commit, requires the candidate worktree to be clean and identical for those files, and requires explicit empty `unregistered_theorems` output. New adverse tests cover a dirty worktree, a non-target source hash that disagrees with the candidate blob, and an omitted unregistered-theorem field. This remains a local review helper, not a certifying auditor or transition gate.
+
+## Receipt review correction — 2026-12-15
+
+At head `7468aaa88dd8addea1e3ad42f68c11aa38c32704`, an adverse
+synthetic receipt with `sorryAx`, an empty compiled inventory and
+`EXECUTION_FAILED` controls still received the review-only positive result.
+The repair checks the existing formal gate's approved axiom set, exact
+negative-control outcomes and compiled inventory coverage. Git identity
+commands also discard ambient Git overrides and replacement objects.
+The new adverse fixtures cover forbidden axioms, failed controls, missing
+inventory, inventory/target axiom disagreement and Git environment redirection.
+The receipt and log hashes still do not authenticate their origin or establish
+that Lean ran; hosted provenance and independent review remain required.

@@ -1,9 +1,11 @@
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "cbz"))
@@ -34,6 +36,7 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
             "files": {"Theorem.lean": self.source_hash},
             "targets": [{"name": "Demo.bound", "module": "Theorem.lean"}],
             "source_modules": ["Theorem.lean"],
+            "negative_controls": {"false_bound": {"module": "Theorem.lean"}},
         }
         (self.root / "manifest.json").write_text(json.dumps(manifest, sort_keys=True) + "\n")
         subprocess.run(["git", "-C", str(self.root), "add", "Theorem.lean", "manifest.json"], check=True)
@@ -77,8 +80,10 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
             "lean_version": "Lean (version 4.34.1)",
             "dependency_revisions": {"mathlib": "f" * 40},
             "axioms": {"Demo.bound": ["propext"]},
-            "negative_controls": {"false-bound": "REJECTED_BY_LEAN"},
-            "compiled_inventory": {"status": "verified"},
+            "negative_controls": {"false_bound": "REJECTED_BY_LEAN", "sorry": "REJECTED_BY_AXIOM_GATE",
+                                  "custom_imported": "REJECTED_BY_AXIOM_GATE", "native": "REJECTED_BY_AXIOM_GATE"},
+            "compiled_inventory": {"sha256": "a" * 64, "declarations": 1,
+                                   "public_theorems": ["Demo.bound"], "axioms": ["propext"]},
             "logs": {"build.log": sha(b"kernel build ok\n")},
         }
         (self.evidence / "build.log").write_bytes(b"kernel build ok\n")
@@ -296,12 +301,53 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
 
     def test_empty_kernel_negative_control_outcome_blocks_transition(self):
         receipt = json.loads((self.evidence / "kernel.json").read_text())
-        receipt["negative_controls"]["false-bound"] = ""
+        receipt["negative_controls"]["false_bound"] = ""
         self.write_evidence("kernel.json", receipt)
         self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
         self.write_record()
         with self.assertRaises(admission.AdmissionError):
             self.check()
+
+    def test_forbidden_axiom_in_kernel_receipt_blocks_transition(self):
+        receipt = json.loads((self.evidence / "kernel.json").read_text())
+        receipt["axioms"]["Demo.bound"] = ["sorryAx"]
+        self.write_evidence("kernel.json", receipt)
+        self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_failed_control_execution_blocks_transition(self):
+        receipt = json.loads((self.evidence / "kernel.json").read_text())
+        receipt["negative_controls"]["false_bound"] = "EXECUTION_FAILED"
+        self.write_evidence("kernel.json", receipt)
+        self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_empty_compiled_inventory_blocks_transition(self):
+        receipt = json.loads((self.evidence / "kernel.json").read_text())
+        receipt["compiled_inventory"] = {}
+        self.write_evidence("kernel.json", receipt)
+        self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_compiled_inventory_must_cover_target_axioms(self):
+        receipt = json.loads((self.evidence / "kernel.json").read_text())
+        receipt["compiled_inventory"]["axioms"] = []
+        self.write_evidence("kernel.json", receipt)
+        self.payload["kernel_receipt"]["sha256"] = sha((self.evidence / "kernel.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_ambient_git_directory_cannot_redirect_candidate_identity(self):
+        with patch.dict(os.environ, {"GIT_DIR": str(self.root / "missing.git"),
+                                     "GIT_WORK_TREE": str(self.evidence)}):
+            self.assertEqual(self.check()["decision"], "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY")
 
 
 if __name__ == "__main__":

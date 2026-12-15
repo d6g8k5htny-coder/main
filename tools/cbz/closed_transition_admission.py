@@ -7,6 +7,7 @@ is internally consistent and ready for independent review.
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -16,6 +17,7 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REPOSITORY = re.compile(r"^[^/\s]+/[^/\s]+$")
 STATUSES = {"PASS", "CORROBORATED"}
+APPROVED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
 
 class AdmissionError(ValueError):
@@ -86,10 +88,19 @@ def _resolve_no_symlink(root: Path, relative: str, label: str) -> Path:
     return resolved
 
 
+def _git_env():
+    # Do not let an ambient index, worktree, object directory or replacement
+    # object redirect the identity checks away from the supplied repository.
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+               GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0")
+    return env
+
+
 def _git(root: Path, *args) -> str:
     try:
         result = subprocess.run(["git", "-C", str(root), *args], check=True, text=True,
-                                capture_output=True, timeout=15)
+                                capture_output=True, timeout=15, env=_git_env())
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise AdmissionError(f"git identity check failed: {exc}") from exc
     return result.stdout.strip()
@@ -99,7 +110,7 @@ def _git_blob(root: Path, commit: str, relative: str, label: str) -> bytes:
     path = _safe_relative(relative, label)
     try:
         result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path.as_posix()}"],
-                                check=True, capture_output=True, timeout=15)
+                                check=True, capture_output=True, timeout=15, env=_git_env())
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise AdmissionError(f"{label} is absent from the candidate Git tree: {relative}") from exc
     return result.stdout
@@ -163,7 +174,8 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, 
         if isinstance(row, dict) and isinstance(row.get("status"), str):
             observed_counts[row["status"]] = observed_counts.get(row["status"], 0) + 1
     _require(counts == observed_counts, "G12 status histogram does not match its target rows")
-    _require(report.get("exit_code") == 0, "G12 package command did not report success")
+    _require(type(report.get("exit_code")) is int and report["exit_code"] == 0,
+             "G12 package command did not report success")
     top_sampling = report.get("sampling")
     _require(isinstance(top_sampling, dict) and isinstance(top_sampling.get("seed"), int)
              and not isinstance(top_sampling.get("seed"), bool)
@@ -216,9 +228,10 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, 
              "G12 lacks a real failing statement control for the target")
 
 
-def _check_receipt(receipt, manifest_sha, candidate_commit, repository, targets, evidence_root):
+def _check_receipt(receipt, manifest_sha, candidate_commit, repository, targets, manifest, evidence_root):
     _require(isinstance(receipt, dict), "kernel receipt must be an object")
-    _require(receipt.get("schema_version") == 1 and receipt.get("scientific_effect") == "NONE"
+    _require(type(receipt.get("schema_version")) is int and receipt["schema_version"] == 1
+             and receipt.get("scientific_effect") == "NONE"
              and receipt.get("scientific_status_authority") is False,
              "kernel receipt schema or scientific authority boundary is invalid")
     _require(receipt.get("formalization_status") == "kernel-checked", "kernel receipt is not kernel-checked")
@@ -233,13 +246,33 @@ def _check_receipt(receipt, manifest_sha, candidate_commit, repository, targets,
              and isinstance(receipt.get("dependency_revisions"), dict) and receipt["dependency_revisions"],
              "kernel receipt lacks toolchain or dependency identity")
     axioms = receipt.get("axioms")
-    _require(isinstance(axioms, dict) and set(targets).issubset(axioms)
-             and all(isinstance(axioms[name], list) and axioms[name] for name in targets),
-             "kernel receipt lacks axiom evidence for one or more registered targets")
-    _require(isinstance(receipt.get("negative_controls"), dict) and receipt["negative_controls"]
-             and all(isinstance(v, str) and v.strip() for v in receipt["negative_controls"].values()),
-             "kernel receipt lacks negative-control outcomes")
-    _require(isinstance(receipt.get("compiled_inventory"), dict), "kernel receipt lacks compiled inventory evidence")
+    _require(isinstance(axioms, dict) and set(axioms) == set(targets)
+             and all(isinstance(axioms[name], list)
+                     and all(isinstance(a, str) and a in APPROVED_AXIOMS for a in axioms[name])
+                     and len(set(axioms[name])) == len(axioms[name]) for name in targets),
+             "kernel receipt lacks exact approved axiom evidence for registered targets")
+    declared_controls = manifest.get("negative_controls")
+    _require(isinstance(declared_controls, dict) and declared_controls
+             and all(isinstance(k, str) and re.fullmatch(r"[a-z][a-z0-9_]*", k)
+                     and k not in {"sorry", "custom_imported", "native"} for k in declared_controls),
+             "formal manifest lacks a valid negative-control inventory")
+    expected_controls = {k: "REJECTED_BY_LEAN" for k in declared_controls}
+    expected_controls.update({k: "REJECTED_BY_AXIOM_GATE" for k in ("sorry", "custom_imported", "native")})
+    _require(receipt.get("negative_controls") == expected_controls,
+             "kernel receipt lacks exact successful negative-control outcomes")
+    inventory = receipt.get("compiled_inventory")
+    _require(isinstance(inventory, dict)
+             and isinstance(inventory.get("sha256"), str) and HEX64.fullmatch(inventory["sha256"])
+             and isinstance(inventory.get("declarations"), int) and not isinstance(inventory["declarations"], bool)
+             and inventory["declarations"] > 0
+             and isinstance(inventory.get("public_theorems"), list)
+             and all(isinstance(n, str) for n in inventory["public_theorems"])
+             and set(targets).issubset(inventory["public_theorems"])
+             and isinstance(inventory.get("axioms"), list)
+             and all(isinstance(a, str) and a in APPROVED_AXIOMS for a in inventory["axioms"])
+             and len(set(inventory["axioms"])) == len(inventory["axioms"])
+             and all(set(axioms[name]).issubset(inventory["axioms"]) for name in targets),
+             "kernel receipt lacks a bound compiled inventory")
     logs = receipt.get("logs")
     _require(isinstance(logs, dict) and logs, "kernel receipt has no log bindings")
     for name, digest in logs.items():
@@ -255,7 +288,8 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
     payload = load_json(Path(record_path))
     _exact_keys(payload, {"schema_version", "repository", "base_commit", "base_tree", "candidate_commit", "candidate_tree", "transition",
                           "target", "source", "manifest", "kernel_receipt", "g12_report"}, "transition record")
-    _require(payload["schema_version"] == 1, "unsupported transition record schema")
+    _require(type(payload["schema_version"]) is int and payload["schema_version"] == 1,
+             "unsupported transition record schema")
     repository = payload["repository"]
     _require(isinstance(repository, str) and REPOSITORY.fullmatch(repository), "repository identity is malformed")
     base, candidate = payload["base_commit"], payload["candidate_commit"]
@@ -311,7 +345,7 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
                root, candidate)
     receipt = load_json(receipt_path)
     _check_receipt(receipt, manifest_sha, candidate, repository,
-                   [item["name"] for item in manifest["targets"]], evidence_root)
+                   [item["name"] for item in manifest["targets"]], manifest, evidence_root)
     return {
         "decision": "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY",
         "may_close": False,
