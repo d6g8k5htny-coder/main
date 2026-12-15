@@ -2334,3 +2334,7 @@ Main PRs #820, #821, and #818 remain open and blocked at exact heads because req
 ### 2026-12-15 — Source-bound correction
 
 #823 is draft at `087f597226f8a9fd8d2dcfc338660c3544f72bdd` (tree `ac405c04c4b45e5f3f81ca95048682d030d8ed4b`). The earlier scoped PASS at `cf835091` and subsequent repair at `7468aaa` do not establish current receipt validity. The delegated adverse review reproduced acceptance of `sorryAx`, an empty inventory and failed controls; the follow-on rejects these and passes 26/26 focused tests in both Python modes. Hosted checks on this new head are pending readback. The helper remains review-only and cannot authorize CLOSED. #564's exact-head checks passed but its direct merge was refused by the platform; #562 is merged. See the append-only DECISIONS entry and #823 comment 7733152597. #821, #820 and #818 remain open and blocked; #817 remains intentional RED. The final federation gates and scientific status remain open.
+
+### 2026-12-15 — Documentation branch correction
+
+The proposed tree at `abce075ee3ac3d7988dd3b44925a7c410e59d11e` omitted repository files. The forward repair restores the complete root from intact ancestor `b8a8633ce4623b08c0adb454e8be7eace4a011c3` while retaining the intended ledger additions. The P0 review remains recorded on #821. The repaired tree requires a fresh source and CI readback before integration.
