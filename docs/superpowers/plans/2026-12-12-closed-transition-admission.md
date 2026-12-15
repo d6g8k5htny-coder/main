@@ -95,3 +95,9 @@ The new adverse fixtures cover forbidden axioms, failed controls, missing
 inventory, inventory/target axiom disagreement and Git environment redirection.
 The receipt and log hashes still do not authenticate their origin or establish
 that Lean ran; hosted provenance and independent review remain required.
+
+## G12 control coverage correction — 2026-12-15
+
+At head `087f597226f8a9fd8d2dcfc338660c3544f72bdd`, a synthetic report replaced the manifest's `false_bound` control with an invented failing statement control for the same target. The checker returned the review-only positive decision. The new check requires the complete declared control name set and requires each reported control to be a failing statement bound to a registered theorem in its declared source module. Non-statement and inapplicable controls hold this component for review. This is a conservative local policy and may require separate handling for such controls before a real candidate can qualify.
+
+The invented-control regression failed on the original source. After repair, the focused suite passed 30/30 in normal and optimized Python. The tests use synthetic evidence and do not authenticate execution or establish a CLOSED transition.

@@ -60,7 +60,7 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
             "per_target": {"Demo.bound": {"module": "Theorem.lean", "status": "PASS", "detail": "exact evaluation", "instances": 0}},
             "sampling": {"seed": 41, "samples": 128, "admit_corroborated": True},
             "selftest": {"Theorem.lean": {"theorems": 1, "control_passed": True, "mutants": 1, "killed": 1, "survivors": [], "weakenings": 0, "weakenings_rejected": [], "harness_ok": True}},
-            "declared_controls": {"false-bound": {"class": "statement", "theorem": "Demo.bound", "status": "FAIL"}},
+            "declared_controls": {"false_bound": {"class": "statement", "theorem": "Demo.bound", "status": "FAIL"}},
             "unregistered_theorems": [],
             "exit_code": 0,
         }
@@ -120,6 +120,40 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
         result = self.check()
         self.assertEqual(result["decision"], "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY")
         self.assertFalse(result["may_close"])
+
+    def test_invented_g12_control_cannot_replace_declared_control(self):
+        self.report["declared_controls"] = {
+            "invented": {"class": "statement", "theorem": "Demo.bound", "status": "FAIL"}
+        }
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_missing_g12_control_cannot_be_hidden_by_another_failure(self):
+        self.report["declared_controls"] = {}
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_unsupported_g12_control_cannot_count_as_failure(self):
+        self.report["declared_controls"]["false_bound"]["class"] = "non-statement"
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
+    def test_g12_control_must_reference_registered_theorem_in_declared_module(self):
+        self.report["declared_controls"]["false_bound"]["theorem"] = "Demo.missing"
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
 
 
     def test_dirty_candidate_worktree_blocks_transition(self):

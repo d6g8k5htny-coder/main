@@ -219,7 +219,18 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, 
                  and module_test.get("weakenings_rejected") == [],
                  "G12 lacks a clean-control and adverse-mutation self-test: " + module)
     controls = report.get("declared_controls")
-    _require(isinstance(controls, dict), "G12 declared adverse controls are absent")
+    declared = manifest.get("negative_controls")
+    _require(isinstance(declared, dict) and declared and isinstance(controls, dict)
+             and set(controls) == set(declared),
+             "G12 adverse-control coverage differs from the formal manifest")
+    for name, spec in declared.items():
+        result = controls[name]
+        _require(isinstance(spec, dict) and isinstance(spec.get("module"), str)
+                 and spec["module"] in module_hashes and isinstance(result, dict)
+                 and result.get("class") == "statement" and result.get("status") == "FAIL"
+                 and isinstance(result.get("theorem"), str)
+                 and target_modules.get(result["theorem"]) == spec["module"],
+                 "G12 adverse control is unsupported, nonfailing, or bound to the wrong module: " + name)
     target_controls = [item for item in controls.values() if isinstance(item, dict)
                        and item.get("class") == "statement" and item.get("theorem") == target]
     statement_controls = [item for item in controls.values() if isinstance(item, dict)
