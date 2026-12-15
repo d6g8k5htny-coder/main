@@ -101,3 +101,14 @@ that Lean ran; hosted provenance and independent review remain required.
 At head `087f597226f8a9fd8d2dcfc338660c3544f72bdd`, a synthetic report replaced the manifest's `false_bound` control with an invented failing statement control for the same target. The checker returned the review-only positive decision. The new check requires the complete declared control name set and requires each reported control to be a failing statement bound to a registered theorem in its declared source module. Non-statement and inapplicable controls hold this component for review. This is a conservative local policy and may require separate handling for such controls before a real candidate can qualify.
 
 The invented-control regression failed on the original source. After repair, the focused suite passed 30/30 in normal and optimized Python. The tests use synthetic evidence and do not authenticate execution or establish a CLOSED transition.
+
+## Hosted component controls
+
+The component workflow runs the focused suite in normal and optimized
+Python when the helper, tests or workflow change. It checks the checkout
+identity and records the tree. Repository permissions are read-only.
+
+For this component, G0/G5/G6 use the focused positive and adverse controls.
+G8/G9/G11 require the documented scope, commands and observed results.
+The other gates retain their independent requirements. This workflow does
+not supply the federation run or actual transition integration.
