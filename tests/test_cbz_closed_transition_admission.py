@@ -245,6 +245,20 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
         with self.assertRaises(admission.AdmissionError):
             self.check()
 
+    def test_corroborated_result_requires_cli_admission_mode(self):
+        row = self.report["per_target"]["Demo.bound"]
+        row["status"] = "CORROBORATED"
+        row["sampling"] = {"accepted": 1, "seed": 41, "draws": 1}
+        self.report["status_counts"] = {"CORROBORATED": 1}
+        self.report["sampling"]["admit_corroborated"] = False
+        # The positive exit_code here contradicts statement_fuzz.py's CLI
+        # contract when CORROBORATED rows are not admitted.
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
     def test_stale_manifest_source_hash_blocks_transition(self):
         self.payload["source"]["sha256"] = "0" * 64
         self.write_record()

@@ -182,6 +182,11 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, 
              and isinstance(top_sampling.get("samples"), int) and not isinstance(top_sampling.get("samples"), bool)
              and top_sampling["samples"] > 0,
              "G12 randomized harness configuration is absent or empty")
+    admit_corroborated = top_sampling.get("admit_corroborated")
+    _require(type(admit_corroborated) is bool,
+             "G12 report omits the boolean CORROBORATED-admission mode")
+    _require(counts.get("CORROBORATED", 0) == 0 or admit_corroborated,
+             "G12 reports CORROBORATED rows but did not enable their CLI admission")
     _require("unregistered_theorems" in report and report["unregistered_theorems"] == [],
              "G12 omits or reports unregistered theorems")
     manifest_targets = manifest.get("targets", [])
