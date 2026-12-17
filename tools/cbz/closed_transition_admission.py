@@ -213,8 +213,9 @@ def _check_g12(report, manifest_sha, manifest, source_path, source_sha, target, 
     for module, module_test in selftests.items():
         _require(isinstance(module_test, dict) and module_test.get("harness_ok") is True
                  and module_test.get("control_passed") is True
-                 and isinstance(module_test.get("mutants"), int) and module_test["mutants"] > 0
-                 and module_test.get("killed") == module_test["mutants"]
+                 and type(module_test.get("mutants")) is int and module_test["mutants"] > 0
+                 and type(module_test.get("killed")) is int
+                 and module_test["killed"] == module_test["mutants"]
                  and module_test.get("survivors") == []
                  and module_test.get("weakenings_rejected") == [],
                  "G12 lacks a clean-control and adverse-mutation self-test: " + module)

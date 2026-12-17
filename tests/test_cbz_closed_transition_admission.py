@@ -269,6 +269,16 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
         with self.assertRaises(admission.AdmissionError):
             self.check()
 
+    def test_boolean_mutation_counts_are_rejected(self):
+        row = self.report["selftest"]["Theorem.lean"]
+        row["mutants"] = True
+        row["killed"] = True
+        self.write_evidence("g12.json", self.report)
+        self.payload["g12_report"]["sha256"] = sha((self.evidence / "g12.json").read_bytes())
+        self.write_record()
+        with self.assertRaises(admission.AdmissionError):
+            self.check()
+
     def test_wrong_status_transition_blocks_transition(self):
         self.payload["transition"]["from_status"] = "CLOSED"
         self.write_record()
