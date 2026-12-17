@@ -707,7 +707,7 @@ other hosts. Preserve the outputs and any failure.
 | G2, G3, G4 | The Main and Math formal components have bounded commands above; a fresh current-composition axiom, Lean and kernel pass across every admitted proof remains open. |
 | G5 | Main navigation ran 2,620 tests with 24 explicit skips at #794's tested merge. Separate component passes do not make that run no-skip; a complete federation regression remains open. |
 | G6 | Recorded designated mutation campaigns are source-specific. The declared federation-wide threshold has not been established in a final pass. |
-| G7 | Workspace pin and canonical-input checks are available above; a current twelve-repository vector and dependency qualification must be observed together. |
+| G7 | At refreshed Workspace commit `5cb03f0ea20b623a4571c89c0702b095efd0809c` / tree `ba99917b96784e9976b4c536d7c8a7f6aecd8333` ([repository registry](https://github.com/d6g8k5htny-coder/Universal-Law-Workspace/blob/5cb03f0ea20b623a4571c89c0702b095efd0809c/workspace/repositories.json), [root pins](https://github.com/d6g8k5htny-coder/Universal-Law-Workspace/blob/5cb03f0ea20b623a4571c89c0702b095efd0809c/pins.json), [.gitmodules](https://github.com/d6g8k5htny-coder/Universal-Law-Workspace/blob/5cb03f0ea20b623a4571c89c0702b095efd0809c/.gitmodules)), the dynamic crawler resolves 9 repositories and 8 child links. At Main `a94c8af2182dfccc5549ae92b158b405f4c5de4c` / tree `22c061e09dc568d7cb7b90b1cbf3abeb1caa4a79`, the `pins` and `tips` runs select identical vectors: all eight child pins equal fetched default tips, including Main `a94c8af2182dfccc5549ae92b158b405f4c5de4c` and Math- `51b3d124d11452389286e2f0ed7a6740acea089e`. Both runs found 0 BLOCK and 35 INFO. The crawl counted 5,470 Lean declarations, 506 shared names, 81 Lake external edges, 592 registry artifacts (32 evolved, informational), 2 LEAN-EVIDENCE and 1 LEAN-EXEMPT. Crawler report SHA-256 values are `1524599c90f51a04b1740dd1c23f4cee3333c3d7c6840e0e76bf5ef1e3751441` (`pins`) and `1af180d1474fd10c0077e4bb1e8698200e99b8ef263680eb685f19aa94138d6c` (`tips`), retained under `work/cbz-g7-post-pin-refresh-20261217-chat-01a0bbb5/reports/`. The 88-test normal and optimized crawler suites passed with 0 failures/errors. This is root/topology and lexical-interface evidence, not elaborated AST/type/theorem/dependency equivalence. Preserve the historical twelve-name cut without synthetic edges. Keep G7 OPEN until semantic qualification and a joint same-source final federation run are established. |
 | G8 | Reader-link tests are available above; complete consistency and current disposition checks for the five canonical surfaces remain open. |
 | G9 | No STATUS-only fresh-clone exercise has yet established the boundaries and rerun every gate. There is no admitted command that runs the complete matrix. |
 | G10 | Local Git commands above are starting observations only; complete ref, worktree, stash, tag, PR, CI and administration dispositions remain open. |
@@ -2255,3 +2255,114 @@ The machine catalog at [`meta-framework/registry.json`](https://github.com/d6g8k
 ## Reading rule
 
 When a reviewed child result imports a parent that remains AMEND or open, keep those facts separate. “ACCEPT — scoped” never means “everything upstream and downstream is accepted.”
+
+
+## Exact-head open PR blockers — 3 December 2026
+
+Main #818 remains open and unmerged at `d850eed96c01bc627ed316410e4ca8599265576f`. Three targeted current-source checks fail there (two workflow source-hash errors and one stale action-digest assertion) but pass 3/3 at exact Main base `a94c8af2182dfccc5549ae92b158b405f4c5de4c`. Hosted CI run `43625513079` reports additional workflow source/byte mismatches. Repair source bindings without weakening identity guards.
+
+Math- #561 remains open and unmerged at `3529d414d5b2a15fccfacaadb8fa3f63963683e3`. Four current-source workflow identity jobs fail; LM006 cannot acquire Python 3.13.5 on Ubuntu 26.04. Review compatible runner-pin work in #563 after checking its exact source. Keep its separate first-leaf expected-base failure distinct.
+
+Reviews are recorded at Main #818 review `6161872960` and Math- #561 review `6161873168`; canonical task/reassignment record is Main #684 comment `7363906242`. The registered checkout was not mutated because its Git index lock was stale; isolated verified checkout used. No new CI run, merge, mathematical result, theorem closure, or CBZ-0 gate pass is claimed. Full evidence and exact work scopes are in [DECISIONS.md](DECISIONS.md) and [CONFLICTS.md](CONFLICTS.md).
+
+
+### 2026-12-03 exact-head repair follow-up
+
+Main #818's source-bound workflow/action mismatches have a repair candidate in draft PR #822 at `ba3f6315b08eda656b60de14a555cd4dc575a049` (tree `794b304eb705a39b4252d6f855d74e66126b1d70`), directly based on #818's exact head. Affected local formal, current-site, navigation, node-status v1 and source-census controls passed in normal and optimized modes; the full federation and affected hosted checks had not all completed at recording time. The local Python 3.9.6 wrapper limitations and base-comparison results are in DECISIONS.md. #818 and Math-#561 remain open and unmerged; this engineering repair does not change proof status or establish CBZ-0.
+
+
+### 2026-12-03 integration update — Math- #564
+
+The Math- #564 candidate now contains compatible #567 and #565 repairs at commit `5defb45722584c9ce921f53b61c7693d83b65b7d` (tree `a7fc9f7b4ad770d021a857152bafa0dddd9e13e6`), with both source commits preserved as parents. GitHub reports #565 and #567 merged; #564 remains open draft. Its downstream replay, determinant-moment, and full regression hosted checks were still running at the recorded observation; the landing manifest and hypergraph checks completed successfully. The exact correction to the prior scope record is `formal/manifest.json` (not `formal/SOURCE_MANIFEST.json`). The bounded auditor is not a sandbox against hostile child code forging its environment channel. No theorem, global auditor, G7, or CBZ-0 closure is claimed. See the append-only DECISIONS entry.
+
+
+### 2026-12-03 #818 branch composition
+
+Main #822's exact 14 hosted checks all completed successfully at `ba3f6315b08eda656b60de14a555cd4dc575a049`. It was then merged with expected-head guard into the #818 Dependabot branch; current #818 head is `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e`. Fresh CI on the composed #818 head includes 28 workflow runs and is still in progress/queued. #818 is not merged to Main. Prior failures at head `d850eed96c01bc627ed316410e4ca8599265576f` remain historical. No proof or CBZ criterion is advanced by this branch composition.
+
+
+### 2026-12-03 frozen-source repair on #818
+
+The composed #818 head `2ee2dca3e012be9fbb6ca598b9f185eeee7d484e` exposed a frozen-byte guard failure in `reactor-v0-controls.yml`, caused by the setup-python pin update inside an immutable archived package. That workflow was restored exactly from base (`599838aa2f620ee2440ca11b15ca49406a246a35`, SHA-256 recorded in DECISIONS). New #818 head is `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`; fresh CI remains required before any Main merge. The remaining workflows were not weakened; no theorem or CBZ gate status changes.
+
+
+### 2026-12-03 #820 merge status
+
+Main #820 is now ready, not draft. Its docs-only diff has a scoped nonauthor comment and all nine exact-head regular workflows succeeded, but the required `public-intake` check is missing: the `pull_request_target` workflow run `47022321000` failed at startup without creating a job. The connected GitHub integration refused rerun (403: run cannot be retried), so the guarded merge returned 405 for missing required `public-intake`. PR remains open and unmerged. This routine service boundary is not a mathematical blocker and changes no theorem/CBZ status.
+
+
+### 2026-12-03 second frozen-source repair on #818
+
+At #818 head `75ce7004ca2328373f9f37cb4ed79fbc66f6a408`, the architecture preparation check failed because the updated workflow file itself is whole-source hash/byte bound. Restored `.github/workflows/architecture-runtime-acquisition.yml` exactly to base blob `53c4b790ee19012c14113701b13020da15fd2029`, matching the recorded 95,714-byte SHA-256 guard. New #818 head is `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` (tree `bc6f61a893fbc2ec8889b883ff42516093cbb8a7`); fresh CI remains pending. No mathematical/status change.
+
+
+### Exact-head check refresh — 2026-12-03
+
+Main #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f`: 6 workflows succeeded, 13 remain in progress, and 7 are queued; no fresh failures are recorded yet. The complete set must finish at this SHA before Main integration. Main #821 docs head `f44481d6947f69bf9d2967839177caacfa3b4cef`: 1 in progress, 8 queued; the docs PR is open/ready and not merged. #820 remains ready/open with the previously reported unavailable `public-intake` status and denied workflow rerun.
+
+Math- #561 head `3529d414d5b2a15fccfacaadb8fa3f63963683e3`: six successful and six failed workflows. Failures are four source-identity checks for the changed exact workflow files, two LM006 setup jobs unable to acquire Python 3.13.5 on Ubuntu 26.04, and a separate first-leaf expected-head/base guard. Math- #563 contains a compatible ubuntu-24.04 correction for LM006; #564 remains draft at `5defb45722584c9ce921f53b61c7693d83b65b7d`. This is repairable CI/source synchronization work. Exact guards remain binding; no theorem, proof status, or CBZ-0 criteria are changed.
+
+
+### 2026-12-05 exact-head integration refresh
+
+Main remains at `a94c8af2182dfccc5549ae92b158b405f4c5de4c`; Math- is now at merged commit `14f0821f519647fe97e99b626651aee56c5df7b5`. Master attachment #686 comment `6511339492` was revalidated at 36,617 bytes / SHA-256 `83ac6552fc6406e95213a1cfd6e8636095215e11aac6e3db473cd42c22275a8b`. The registered `research-main` Git metadata was unavailable, so verification used an isolated clone and this fact is recorded in DECISIONS.md.
+
+Math- #561 merged with expected-head guard at `14f0821f519647fe97e99b626651aee56c5df7b5`; all 13 hosted checks on its exact candidate `b9b6d13428b44dc2df9849f21aec295de1d39a04` succeeded. #563's compatible runner fix is included. This closes those specific workflow/source-identity blockers only; it is not proof closure.
+
+Main #818 exact head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` has 26/26 regular workflow successes, but `public-intake` run `47022654975` failed at startup with no job. Main #821 exact head `e62a9bbff2784cd901267a119b64dcbabcdd722d` has 9/9 regular workflow successes, but target run `47023442450` also failed at startup. Main #820's target startup failure and denied rerun `47022321000` are unchanged. Keep these Main PRs open/unmerged until the required trusted status exists; do not bypass repository protection.
+
+Math- #564 remains open, exact head `5defb45722584c9ce921f53b61c7693d83b65b7d`, with 5/5 hosted checks successful. Its standard merge was previously rejected because the candidate is stacked and requires the unavailable asynchronous endpoint; leave the PR ready/open for that capability handoff. Scientific status and CBZ-0 remain open.
+
+
+### 2026-12-09 current federation coordination correction
+
+The Main #695 foundation umbrella is superseded: it closed unmerged with an explicit dormant disposition (comment 6672733350); replacement #760 merged as `04989724b5142f8eea8d41946d0367d0372d845a`. The #695 history remains recoverable, but it is no longer the active integration vehicle.
+
+Candidate-state consumer intake: source thread `01a11c48-e9e4-7113-a03f-24b2155da25e` reports builder `01a189e4` could not execute due environment recovery failure, leaving no source, branch, or tests. Its proposed integration point overlaps only an action-pin update in Main #818 `navigation.yml`. The source-preserving decision and task disposition are recorded in DECISIONS.md / CONFLICTS.md; the proposed feature remains unassigned and no code is claimed.
+
+Main #818 stays open because required status protection is unresolved: 26 regular workflows pass, but the API reports 48/51 check-runs successful, 3 skipped, combined status pending/empty, and mergeable_state blocked; three `public-intake` startup failures have no job objects. Main #820 at `4542d7a...` and #821 at `ef6800a...` each have 9/9 regular workflows successful but their required `public-intake` run is startup-failed. Math- #561 integration is complete at `14f0821f519647fe97e99b626651aee56c5df7b5`; Math- #564 remains a service-capability integration handoff (sync stacked merge denied; repository auto-merge disabled). No scientific status or CBZ-0 completion is established.
+
+
+### 2026-12-12 exact-head federation reconciliation
+
+Source cut and attribution are recorded in `DECISIONS.md`. Main is `a94c8af2182dfccc5549ae92b158b405f4c5de4c`; Math- was `51b3d124d11452389286e2f0ed7a6740acea089e` at this snapshot. `research-main` has no .git directory, so clean isolated detached checkouts were used. The current owner master hash remains verified. The active board chain is #619 → #738 → #819. #684 remains the task hub, though its body is stale; CLAUDE at this source cut points to #738, while #820 is the open update to #819.
+
+Engineering integration: Math-#562 has merged as `51b3d124d11452389286e2f0ed7a6740acea089e` after byte-exact C2 omission-control diagnostics and five successful exact-head checks; merger actor was the GitHub account `d6g8k5htny-coder`. This is harness evidence only. Math-#568 closed unmerged; its workflow-only dependency update is retained as a source-identity compatibility disposition, not mathematical quarantine. Math-#564’s nine-file compatible replay work was reconciled conflict-free with current Math main and branch-updated to `e6f4500677ac5d0855da2ba4514f52007e5bc10c`; exact updated-head full-suite and kernel evidence checks remain in progress in this snapshot, so no merge or completion is asserted here.
+
+Main PRs #820, #821, and #818 remain open and blocked at exact heads because required `public-intake` workflow runs ended in `startup_failure` before jobs were created, despite their surfaced check-runs being green (or, for #818, 48/51 success with 3 skipped). This is a platform workflow capability boundary; no bypass or alternate-executor retry was attempted. #817 remains intentional RED draft. Scientific status, proof closure, final G0-G11, all twelve owner criteria, and documented cold-start completion remain OPEN.
+
+### 2026-12-15 — Source-bound correction
+
+#823 is draft at `087f597226f8a9fd8d2dcfc338660c3544f72bdd` (tree `ac405c04c4b45e5f3f81ca95048682d030d8ed4b`). The earlier scoped PASS at `cf835091` and subsequent repair at `7468aaa` do not establish current receipt validity. The delegated adverse review reproduced acceptance of `sorryAx`, an empty inventory and failed controls; the follow-on rejects these and passes 26/26 focused tests in both Python modes. Hosted checks on this new head are pending readback. The helper remains review-only and cannot authorize CLOSED. #564's exact-head checks passed but its direct merge was refused by the platform; #562 is merged. See the append-only DECISIONS entry and #823 comment 7733152597. #821, #820 and #818 remain open and blocked; #817 remains intentional RED. The final federation gates and scientific status remain open.
+
+### 2026-12-15 — Documentation branch correction
+
+The proposed tree at `abce075ee3ac3d7988dd3b44925a7c410e59d11e` omitted repository files. The forward repair restores the complete root from intact ancestor `b8a8633ce4623b08c0adb454e8be7eace4a011c3` while retaining the intended ledger additions. The P0 review remains recorded on #821. The repaired tree requires a fresh source and CI readback before integration.
+
+
+### 2026-12-17 — Exact-head public-intake and checker status
+
+At Main `a94c8af2182dfccc5549ae92b158b405f4c5de4c`, PR #823 is draft at `0dae9fe740677f58a239066c02d258a4b432181a` / tree `b71301a48e514e7eaad6ae25054a7c0adc3d42d6`. The focused real-Git suite passed 31/31 in normal and optimized Python as recorded in [#823/7793763216](https://github.com/d6g8k5htny-coder/main/pull/823#issuecomment-7793763216). Current hosted source readback has 17/17 check-runs successful, including `component-tests`; the separate Actions API reports 12 workflow runs, 11 successful and one `Public results intake` `startup_failure` on run [49965295599](https://github.com/d6g8k5htny-coder/main/actions/runs/49965295599). Its `pull_request_target` event did not emit the required `public-intake` check-run. The active ruleset 23798639 requires `verify`, `public-intake`, and `public-shop`; #823 remains open, draft, merge-blocked and review-only (`may_close:false`). The exact-head correction and check inventory are [#823/7794912207](https://github.com/d6g8k5htny-coder/main/pull/823#issuecomment-7794912207) and [#684/7794930133](https://github.com/d6g8k5htny-coder/main/issues/684#issuecomment-7794930133).
+
+The observed startup failure is consistent with GitHub's public-repository default policy blocking `pull_request_target` ([policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target); [policy administration](https://docs.github.com/en/actions/concepts/about-actions-policies)). Main's workflow uses that event to run trusted default-branch code without checking out or executing PR code. Do not replace it with an untrusted PR-controlled same-name success job or treat workflow startup failure as successful intake. The rule remains unsatisfied; no bypass or rule change is claimed.
+
+On the pre-update #821 head `af9fa344496bc29aabb4309c138bbc55f6351cca`, 17/17 check-runs succeeded but `public-intake` was absent. #820 at `4542d7a0000134407e47801eab94d3e2bc8ddd59` had 16/16 successful check-runs with the same required context absent. #818 at `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` had 48/51 successful check-runs, no failures or pending checks, and no `public-intake` context. #817 at `f41db5edeb7b2ab7b375c6ac249c3e87567117dd` remains intentional RED draft (16/18; `navigation` and `node-status` fail). These are exact captured heads; this docs commit advances #821 and requires its own check readback.
+
+The #712 drift crawler and repair commits #715, #716, and #723 are ancestors of current Main by GitHub compare; no duplicate crawler was started. These engineering and workflow observations do not establish any proof, final G0–G11 run, cold-start qualification, all twelve owner criteria, or CBZ-0.
+
+
+### 2026-12-17 — #821 exact-head documentation verification
+
+The prior STATUS entry's planned check readback is now observed on #821 parent head `6ecb3106d8ce61e281ea0656d85aace304c01282`, tree `57019a9ca219fb3f8f16095162f200c9e9303f35`: all 16/16 check-runs completed successfully, including required `verify` and `public-shop`; no `public-intake` check-run exists. Of 11 Actions workflow runs, 10 succeeded and the trusted `Public results intake` run [49975797099](https://github.com/d6g8k5htny-coder/main/actions/runs/49975797099) ended `startup_failure` before a job. GitHub reports the PR as `mergeable_state=blocked`; ruleset 23798639 still requires `public-intake`. The current update to this documentation branch requires a fresh exact-head check readback; no merge, bypass, policy change, or scientific status transition is claimed.
+
+
+### 2026-12-17 — #818 exact-head review and blocker
+
+At current #818 head `4c9ae22392cdaa5794acf8e168fd98da83a2ad2f` on base `a94c8af2182dfccc5549ae92b158b405f4c5de4c`, the earlier source-binding findings from review commit `d850eed96c01bc627ed316410e4ca8599265576f` are addressed in the current diff: workflow source identities and their checked consumers were updated. Current-head checks are 48 success, 3 skipped, 0 failed, 0 pending; the six action pins resolve to their stated upstream tag commits. A delegated exact-head code review was submitted as APPROVED at review `6389402290`, anchored to this SHA; this review does not claim human review or approve a merge.
+
+The same-head required `public-intake` run `47022654975` ended `startup_failure` before creating any job; no `public-intake` check-run exists. Ruleset 23798639 still requires `verify`, `public-intake`, and `public-shop`, and GitHub reports #818 `mergeable_state=blocked`. Leave the source-bound status check in force; no bypass, substitute check, rerun, or merge is claimed. This is a workflow-startup capability blocker, not mathematical quarantine. #818 remains open and unmerged; proof and CBZ-0 status are unchanged. Exact API responses and attribution are in the registered task evidence; task-hub readback is [#684 comment 7803134653](https://github.com/d6g8k5htny-coder/main/issues/684#issuecomment-7803134653) and board readback is [#819 comment 7803135048](https://github.com/d6g8k5htny-coder/main/issues/819#issuecomment-7803135048).
+
+
+### 2026-12-17 — #821 exact-head verification after ledger update
+
+At #821 head `9524d6adad9e64a0096079f12dcbc92bc0a104ec` / tree `55133f8a07cc511ffe9871f6d8cd944fe7f3ca81`, all 9 associated Actions workflow runs and all 16 check-runs completed successfully, with no failures or pending checks. The affected local reader-link check ran 79 tests, 0 failures/errors, and 5 skips for one unavailable historical README blob. GitHub's combined status is pending with no contexts; active ruleset 23798639 still requires `verify`, `public-intake`, and `public-shop`, while `public-intake` has no check-run on this SHA. The PR remains open and blocked. This exact snapshot is mirrored in [#821 comment 7803581147](https://github.com/d6g8k5htny-coder/main/pull/821#issuecomment-7803581147), [task hub #684 comment 7803581473](https://github.com/d6g8k5htny-coder/main/issues/684#issuecomment-7803581473), and [active board #819 comment 7803581779](https://github.com/d6g8k5htny-coder/main/issues/819#issuecomment-7803581779). No bypass, substitute, retry, or merge is claimed. G7, proof, and CBZ-0 status remain open.
