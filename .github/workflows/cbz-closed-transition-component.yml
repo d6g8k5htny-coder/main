@@ -1,0 +1,33 @@
+name: CBZ closed transition component
+on:
+  pull_request:
+    paths:
+      - 'tools/cbz/closed_transition_admission.py'
+      - 'tests/test_cbz_closed_transition_admission.py'
+      - '.github/workflows/cbz-closed-transition-component.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/cbz/closed_transition_admission.py'
+      - 'tests/test_cbz_closed_transition_admission.py'
+      - '.github/workflows/cbz-closed-transition-component.yml'
+permissions:
+  contents: read
+jobs:
+  component-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify source and run component controls
+        env:
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          git rev-parse HEAD HEAD^{tree}
+          python3 -B -S -m unittest discover -s tests -p 'test_cbz_closed_transition_admission.py' -v
+          python3 -B -O -S -m unittest discover -s tests -p 'test_cbz_closed_transition_admission.py' -v
