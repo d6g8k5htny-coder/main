@@ -90,23 +90,47 @@ Their mathematical content, scientific-review history and failures remain in
 the source archives. Current exact blockers and logical isolation require
 separate assessment; a historical tag name is not a proof disposition.
 
-## Historical cusp archive custody — 10 November 2026
+## Archived #695 cusp and fold records — bounded dormant quarantine, 17 December 2026
 
-These three named source archives were unmerged at the observed Main cut.
-Their tags and original source bytes are retained for recovery, not promoted
-to current CLOSED or accepted mathematical claims. Historical authorship,
-reviews and outcomes remain in the source; no new independence is inferred.
+Three catalog records are now reconciled as dormant `QUARANTINED` records with
+exact claim boundaries: Q-8336 (stationary quartic H0 law), Q-8340 (smooth
+cusp population and fold-edge dominance), and Q-8429 (planar finite-Fourier
+fold isolation, near-diagonal count, and covariance obstruction). Their full
+11-field records, current source qualifications, attempted-work attribution,
+resumption costs, isolation limits, and exact boundaries are in
+[`cbz/quarantine/foundation-custody-20261217.json`](cbz/quarantine/foundation-custody-20261217.json).
 
-| Historical record | Archived source commit | Annotated tag |
-|---|---|---|
-| Q-8336, quartic cusp field | [`3ab12c6542c88554ad0d42e0e19aff2461dc3c0d`](https://github.com/d6g8k5htny-coder/main/tree/3ab12c6542c88554ad0d42e0e19aff2461dc3c0d/experiments/universality/quartic_cusp_field) | `cbz-quarantine-q-8336` |
-| Q-8340, two-parameter cusp population | [`f02758555b4bce4554e34e8913947f69578d0816`](https://github.com/d6g8k5htny-coder/main/tree/f02758555b4bce4554e34e8913947f69578d0816/experiments/universality/two_parameter_cusp_population) | `cbz-quarantine-q-8340` |
-| Q-8429, fold isolation and diagonal counts | [`16764aab8ce7b74327276ac4be619f2d3e4ed4af`](https://github.com/d6g8k5htny-coder/main/tree/16764aab8ce7b74327276ac4be619f2d3e4ed4af/experiments/universality/fold_isolation_diagonal) | `cbz-quarantine-q-8429` |
+The disposition preserves each historical statement as an unadmitted dormant
+claim. The blocking reason is the record's unresolved mathematical proof
+obligation: no admitted equivalent kernel formalization or current evidence
+qualification covers the displayed argument. This does not assert that any
+statement is false, certify the historical paper proof, or promote its AI
+reviews to independent human review. Q-8340 retains its stated dependency on
+the Q-8336 surgery. Q-8429 remains one bounded record for its four listed
+subclaims; its upper-moment/covariance limitation does not extend beyond the
+record's hypotheses.
 
-The 87 named source files, original #695 catalog and observed Git identities
-are recoverable from [the custody record](cbz/evidence/foundation-custody-20261110/README.md).
-Current mathematical blockers, isolation and all other proof dispositions
-remain to be reconciled; source preservation is not a quarantine admission.
+Current-source readback confirms the three annotated recovery tags still peel
+to their named original Main PR commits. The current Main tree contains none
+of the three archived source directories; the exact 87-file archive contains
+no Lean source files, and current `formal/manifest.json` lists six Lean source
+modules and 59 targets with no paths to these archives. This supports a direct
+source-path isolation statement only. The formal package still records
+`PENDING_INDEPENDENT_REVIEW`; the dynamic federation crawler is lexical and
+does not establish semantic theorem equivalence or broader cross-repository
+dependency isolation. Related claims elsewhere remain separate obligations.
+
+The custody package holds 87 explicitly named files, 72 distinct Git blobs,
+and 697,375 bytes. Two historical README-row references still lack exact paths.
+This update reconciles only Q-8336, Q-8340, and Q-8429. The other 181 catalog
+rows and all remaining archive materials retain their prior disposition. No
+CLOSED proof, scientific result, full Layer A audit, G0-G11 pass, or CBZ-0
+completion is claimed. The exact source conflict and reassignment are recorded
+in [`DECISIONS.jsonl`](DECISIONS.jsonl).
+
+Historical tag and custody identities remain in
+[`cbz/evidence/foundation-custody-20261110/`](cbz/evidence/foundation-custody-20261110/);
+this record does not rewrite that source archive or its dated observations.
 
 ## Lean option-member finding — 10 November 2026
 
