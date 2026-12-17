@@ -355,12 +355,14 @@ def validate_transition(root: Path, record_path: Path, evidence_root: Path):
     matches = [item for item in manifest["targets"] if isinstance(item, dict) and item.get("name") == target
                and item.get("module") == source_ref["path"]]
     _require(len(matches) == 1, "formal manifest does not uniquely register this target and source")
-    for path, ref, label in ((receipt_path, receipt_ref, "kernel receipt"), (report_path, report_ref, "G12 report")):
-        _require(_digest(path.read_bytes()) == ref["sha256"], label + " SHA-256 mismatch")
-    report = load_json(report_path)
+    receipt_bytes = receipt_path.read_bytes()
+    _require(_digest(receipt_bytes) == receipt_ref["sha256"], "kernel receipt SHA-256 mismatch")
+    report_bytes = report_path.read_bytes()
+    _require(_digest(report_bytes) == report_ref["sha256"], "G12 report SHA-256 mismatch")
+    report = _parse_json_bytes(report_bytes, report_ref["path"])
     _check_g12(report, manifest_sha, manifest, source_ref["path"], source_ref["sha256"], target,
                root, candidate)
-    receipt = load_json(receipt_path)
+    receipt = _parse_json_bytes(receipt_bytes, receipt_ref["path"])
     _check_receipt(receipt, manifest_sha, candidate, repository,
                    [item["name"] for item in manifest["targets"]], manifest, evidence_root)
     return {

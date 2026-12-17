@@ -116,6 +116,30 @@ class ClosedTransitionAdmissionTests(unittest.TestCase):
     def check(self):
         return admission.validate_transition(self.root, self.record, self.evidence)
 
+    def test_hash_and_parse_use_the_same_receipt_and_report_bytes(self):
+        original_read_bytes = Path.read_bytes
+        read_counts = {}
+        targets = {"kernel.json", "g12.json"}
+
+        def changing_read(path):
+            data = original_read_bytes(path)
+            if path.name in targets and path.parent.resolve() == self.evidence.resolve():
+                read_counts[path.name] = read_counts.get(path.name, 0) + 1
+                if read_counts[path.name] == 2:
+                    changed = json.loads(data)
+                    if path.name == "g12.json":
+                        changed["sampling"]["samples"] = 1
+                    else:
+                        changed["alignment_status"] = "REVIEWED"
+                    return (json.dumps(changed, sort_keys=True) + "\n").encode()
+            return data
+
+        with patch.object(Path, "read_bytes", changing_read):
+            result = self.check()
+
+        self.assertEqual(result["decision"], "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY")
+        self.assertEqual(read_counts, {"kernel.json": 1, "g12.json": 1})
+
     def test_complete_exact_head_evidence_is_only_ready_for_review(self):
         result = self.check()
         self.assertEqual(result["decision"], "EVIDENCE_COMPLETE_FOR_REVIEW_ONLY")
