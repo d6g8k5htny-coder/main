@@ -827,18 +827,29 @@ class RealRecordTests(unittest.TestCase):
     def test_real_records_match_published_projection(self):
         check_real_records_match_published_projection()
 
-    def test_real_records_dependencies_when_present(self):
-        payloads = [record for _, record in _require_real_records()]
-        self.assertTrue(any(record.get('depends_on') for record in payloads),
-                        'current adoption requires actual dependency declarations')
-        self.assertEqual([err for err in validate(payloads) if err[0] == "dependency"], [])
+    def test_real_records_reject_dependency_extension(self):
+        """Interface v0 rejects the proposed depends_on extension on real records."""
+        mod = _main_validator()
+        for path, record in _require_real_records():
+            with self.subTest(record=path.name):
+                self.assertEqual(mod._closed_schema_problems(record), [])
+                extended = dict(record, depends_on=[])
+                self.assertEqual(
+                    mod._closed_schema_problems(extended),
+                    ["unexpected fields: depends_on"],
+                )
 
-    def test_real_records_cited_artifacts_when_present(self):
-        records = _require_real_records()
-        cited = [artifact for _, record in records for artifact in record.get("artifacts", [])]
-        self.assertTrue(cited, 'current adoption requires actual hard-gate artifact declarations')
-        present = frozenset(str(path.relative_to(REPO)) for path in REPO.rglob("*") if path.is_file())
-        self.assertEqual(sorted(artifact for artifact in cited if artifact not in present), [])
+    def test_real_records_reject_artifact_extension(self):
+        """Artifact paths are not a real-record interface v0 field."""
+        mod = _main_validator()
+        for path, record in _require_real_records():
+            with self.subTest(record=path.name):
+                self.assertEqual(mod._closed_schema_problems(record), [])
+                extended = dict(record, artifacts=["tools/validate_node_status.py"])
+                self.assertEqual(
+                    mod._closed_schema_problems(extended),
+                    ["unexpected fields: artifacts"],
+                )
 
     def test_real_records_fresh_against_live_source_head(self):
         records = _require_real_records()
