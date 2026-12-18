@@ -2255,3 +2255,16 @@ The machine catalog at [`meta-framework/registry.json`](https://github.com/d6g8k
 ## Reading rule
 
 When a reviewed child result imports a parent that remains AMEND or open, keep those facts separate. “ACCEPT — scoped” never means “everything upstream and downstream is accepted.”
+
+
+## Main #820 public-intake required-check boundary — 18 December 2026
+
+At Main PR #820 head `4542d7a0000134407e47801eab94d3e2bc8ddd59`, required
+`public-intake` runs `47616765502` and `49999114896` ended `startup_failure`
+before creating jobs (both returned zero jobs).
+The proposed switch to `pull_request` was withdrawn: that event uses the PR's
+workflow definition, so the submitter could redefine the required job. The
+existing required check remains unresolved; no intake verification or source
+repair is claimed. Keep this as an operational/CI blocker, not mathematical
+quarantine or scientific evidence. Resolve only with a trusted enforcement path
+that cannot be redefined by the PR being checked. See [DECISIONS](DECISIONS.md).
