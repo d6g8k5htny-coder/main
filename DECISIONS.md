@@ -1947,3 +1947,12 @@ Repaired the active G12 interval branch in `tools/cbz/statement_fuzz.py`, its te
 ### 2026-12-18 G12 publication route update (10:33 UTC)
 
 The initial local Git publication attempt remained unauthenticated and was not retried. The same executor created a reviewable draft through the already connected GitHub task route: [Main PR #825](https://github.com/d6g8k5htny-coder/main/pull/825), exact head `300b3197317d7a0d2b18c26c92f8c194ab9d3162`, tree `54c0e0002d73f67e603aab8f0f0f64211fe7809f`, based on Main `a94c8af2182dfccc5549ae92b158b405f4c5de4c`. At the first hosted readback, required `Public results intake` run `50276969919` was `startup_failure`; ordinary `pull_request` workflows were in progress. PR remains draft; no check was bypassed or merged. The prescribed `research-main` path was not a Git checkout, so the verified registered isolated checkout was used. Exact local runs and output hashes are in `work/reports/g12-exp-log-mutation-repair-20261218/`. This is an allowed route by the same executor, not a retry of the failed credential path or delegation to another executor. Scientific effect NONE.
+
+
+## Status conflict correction — main PR #817, 2026-12-18
+
+Conflict: current #819 carryover text and later checkpoint comment 7838724844 label #817 "intentional RED," while the exact-head task result at [#684 comment 7828764336](https://github.com/d6g8k5htny-coder/main/issues/684#issuecomment-7828764336) records the repair. Re-read #817 at head `31e8279d64fdb4a3ab64950e608ac9f46896f121` / tree `752ea0831559bc8edfee542480dd4945d932a683`; all 17 current commit check-runs succeed, while three required `Public results intake` workflow attempts still report `startup_failure` at this same head (50214570699, 50213291505, 50212895972).
+
+Decision under §7.4: retain the exact-head task result over the stale carried status. The repaired assertion cases are no longer described as intentionally red. #817 remains draft and unmerged because its required intake workflow is unresolved; no failure is rerouted, retried with unchanged credentials, or bypassed. This is an evidence/status conflict, not a mathematical disposition.
+
+Ownership: no reassignment. This correction does not transfer #817 files or alter its task owner; its existing exact source scope remains with the current #817 contributor. Executor for this appended record: OpenAI Codex, delegated for Dylan Roy, chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`; no human review claimed.
