@@ -451,3 +451,37 @@ data adoption, current HTTP freshness, science, G5 or CBZ credit follows.
 
 Linked source-plan continuation: https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/e111e594746ecad185349cfe0a7d8285d2c6e5cb
 Continuation-only text: https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/96698e831f6542e67d6b45e932946066f72d2b69
+
+
+## Task4 Stage4A: original dependency and artifact RED
+
+This source proposal starts from merged Main 5819d5536b300436792c56dc3ad247006c97f170, tree c1a5ee039e641ce9a3125ab7b2747ce9621d6051. It replaces only the two original dependency/artifact skip blocks with ordinary nonempty assertions. IDs, canonical loaders, following dependency/path checks and every other module byte remain exact. The four canonical records, projection, production tools, schemas and Graph are unchanged.
+
+Root's retained [local receipt](https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/281cc2d5f0a2e2c7bab7957780afcbde754a491f) records both actual modes: the original baseline had five OK and two skips; the proposed bodies had five OK and two ordinary FAIL, native exit 1, no errors/skips. Failures occur at the original bodies' new assertions, lines 832/839. This local Python 3.12.14 evidence does not qualify the unexecuted hosted observer.
+
+The existing workflow preserves Atlas/current-validator commands and selects exactly seven original IDs in fresh same-Python normal/optimized children. Its fixed nineteen native source/data originals, complete four-record directory, absent namespace initializer and selected bytecode-cache absence are bound before/after. Large source bodies and the two fixed workflow-literal helpers stay in the artifact; all seventeen printed originals plus framing share one 2 MiB limit. Ordinary failure exits stay failures. Upload explicitly includes the fixed .github source original. Fetch depth zero supports the separate later historical-ancestor check.
+
+The [complete source ledger](https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/32b1ad2790d3ce7803bb4a1928598157b40af592) contains both full forward/inverse diffs, source map and syntax checks; [workflow source](https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/601d9df5cbde35a236973fa993a46070a86c6624) and living module 276902524c812e3a625dcd3c8a7c84fdc691157a are unreferenced proposals. This narrow workflow establishes checked-byte custody and a reviewed static import/read boundary, not a runtime census of every open/import. No new tracked utility, profile/audit-hook framework or expected-RED green wrapper is added.
+
+Stage4B six-edge/three-artifact/reader strengthening (73480f24243ab128a2c8f51b446028a8199dfed1) and actual-nine adoption remain separate. The Stage4A guard deliberately freezes four records/nineteen inputs; later data requires an explicit reviewed nine-record/twenty-four-input update. Hosted ordinary-body RED must be retained and reviewed before data adoption. No current remote freshness, owner, scientific, G5 or CBZ-0 qualification follows. Candidate/ref/PR/run actions remain outside this source proposal.
+
+
+## Stage4A correction — preserve interface-v0 real-record semantics
+
+At #817 source head `f41db5edeb7b2ab7b375c6ac249c3e87567117dd`, two newly failing real-record assertions required nonempty `depends_on` and `artifacts` fields. This contradicted the frozen interface-v0 schema (`additionalProperties: false`) and its production validator; `depends_on` is a proposed extension, and `artifacts` is not a v0 field. The four current records and all production/schema/projection sources remain unchanged.
+
+The corrected original methods now assert zero v0 schema problems for each current record and inject each unsupported field as an adverse control, requiring the validator's exact `unexpected fields: depends_on` or `unexpected fields: artifacts` result. The methods were renamed to reflect that contract and the same two IDs were updated in the existing seven-method workflow list. Synthetic dependency and artifact validation remain covered separately; these tests do not claim real-record dependency or artifact adoption.
+
+Executor: OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. Verification against the corrected source is bound to the final code commit in #817: focused 2/2 normal and optimized; full `tests.test_living_project_validation` 46 pass with 2 existing environment-dependent skips in each mode; production validator valid in both modes; `git diff --check` pass. Hosted outcomes, scientific status, and CBZ-0 qualification are separate and remain unclaimed.
+
+### Append-only status correction
+
+After local tests passed, the PR was briefly marked ready before its scope was rechecked. The PR description requires nine-record data adoption, reader admission, strengthened checks, and legacy-fixture isolation before ready; none is established by this test correction. Draft was restored immediately and no merge occurred. The current title/body now state the v0 correction, exact local verification, pending hosted checks, and remaining work. This metadata correction does not change the verified code tree or scientific status.
+
+### Append-only hosted workflow pin repair
+
+The first hosted Node status run on PR head `fe7cb3a5894bc49b158153fc1a142c0bdfc61020` failed before selected tests ran: Actions run `50211205398`, job `154855915478`, reported `RuntimeError: fixed child source changed`. Renaming the two selected test methods changed the embedded child bytes while both fixed-source SHA-256 literals remained stale. The artifact readback identified the exact child SHA-256 as `09de057758fec69125511c700c230c0dea945f16cb2d00eb9b4c683109085270`; both pins are corrected to that value. This retains strict integrity enforcement. The required `pull_request_target` Public results intake run `50211202193` independently ended at startup with no checks/jobs and was not retried. Executor remains OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. Record fresh local and hosted results against the next exact commit/tree; this correction has no scientific effect.
+
+### Append-only ledger-transfer correction
+
+An intermediate guarded commit `268c6ae664141513b4919242022e45220d5761a4` received a truncated `DECISIONS.md` blob because the local command output used during transfer was capped at 80,039 bytes; the full file is 304,325 bytes. The source was detected by exact size/hash reconciliation before reporting or merge. Its parent `fe7cb3a5894bc49b158153fc1a142c0bdfc61020` still carries the full original ledger. A guarded child restores that full blob and appends the B-005 and B-006 records. Preserve both commits as ancestry and verify the exact resulting blob/tree/ref. Executor remains OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. This record describes a transfer-integrity event only; no scientific effect.

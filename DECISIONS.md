@@ -1916,3 +1916,67 @@ Root and independent source/document gates precede one fresh guarded candidate;
 actual fixed controls, mutation drivers, V1, Q9006 and fresh V2 remain unobserved.
 Reader9088 stays separate. No production/data/owner/schema/Graph/projection
 change, Ready/merge, current HTTP, G5, CBZ or scientific award. Scientific_effect NONE.
+
+
+## B-002 — Task4 Stage4A original dependency/artifact RED source proposal
+
+- Date: 2026-11-10 UTC.
+- Phase: Task4 Stage4A source preparation; hosted RED pending.
+- Layer: B, operational tests and workflow retention; scientific_effect NONE.
+- Action: Propose only the original two skip-to-assertion blocks and existing node-status workflow changes, plus this append and the owned plan append. Preserve Atlas/current-validator commands; retain seven ordinary original methods in both modes with native nineteen-input before/after bindings, separate full streams/exits and one 2 MiB framed readback. No production/data/schema/Graph/projection/site-asset change.
+- Rationale: Missing actual dependency/artifact declarations must fail inside their original test bodies. Use the narrow existing workflow and reviewed static read map; avoid a new profile/audit-hook framework. Its fixed four-record boundary requires an explicit reviewed nine-record/twenty-four-input migration before later adoption.
+- Evidence: [Root local actual baseline/RED receipt](https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/281cc2d5f0a2e2c7bab7957780afcbde754a491f) records five OK/two ordinary FAIL/native 1 without errors/skips in normal/O after the two changes. [Whole source/diff/map ledger](https://api.github.com/repos/d6g8k5htny-coder/main/git/blobs/32b1ad2790d3ce7803bb4a1928598157b40af592) binds module 27690252 and workflow 601d9df5, exact forward/inverse and syntax-only checks. Accepted requirements 17a2de0b / plan 557e3d17 govern; later Stage4B 73480f24 is not integrated. Hosted observer results, data adoption, current-source freshness and final gates are unobserved here.
+- Reversibility: Both exact source inverses are retained; remove only these owned append suffixes to restore the complete Main prefixes. No candidate/ref/PR/run or owner/status action is authorized by this source record.
+
+
+## B-002 — Publish the isolated current-adoption test-first draft
+
+- Date: 2026-11-10 19:25:23 UTC.
+- Phase: reversible Stage4A candidate publication; actual hosted RED pending.
+- Layer: C, engineering integration decision; scientific_effect NONE.
+- Action: Root selects the reviewed two-assertion module27690252 and existing-workflow601d9df5 at Main5819d553 for an ordinary isolated draft PR. The complete6274 other Main leaves and canonical document prefixes are preserved. This is a source-bound judgment under current AGENTS; peer review is reported with its actual status and does not substitute for native execution.
+- Rationale: local exact-seven commands in normal/optimized Python3.12.14 changed five passes/two skips into five passes/two ordinary failures, exit1, at missing dependency/artifact declarations. The unchanged Atlas suite ran10/10 without skips and current validator exited0. Workflow shell/Python syntax and complete source/diff/mode/hash bindings were checked; nine whitespace-only lines were normalized with identical parsed workflow scalars and helper bytes.
+- Evidence: source packet175be874e14b37bcba174365c294cd019448cf6b; source ledger32b1ad2790d3ce7803bb4a1928598157b40af592; local RED receipt281cc2d5f0a2e2c7bab7957780afcbde754a491f. Native hosted original outcomes must be retained and read before the separate data/reader composition. No new Main, owner, freshness, G5, CBZ or scientific qualification is asserted.
+- Reversibility: preserve this candidate and original streams; update only the isolated feature with fresh expected-head guards. Ready and ordinary strict merge require the completed data/reader changes and applicable current checks. No force or rule bypass.
+
+
+## B-003 — Correct real-record dependency/artifact assertions to interface v0
+
+- Date: 2026-12-18 UTC.
+- Phase: Stage4A source repair on main#817; the inherited board note marked the draft intentionally RED, but the owner master requires reconciliation and repair of actionable source defects.
+- Layer: B, operational test contract; `scientific_effect: NONE`.
+- Conflict and decision: #819's handover described #817 as intentionally RED, while the current real-record schema and production validator have `additionalProperties: false`, `depends_on` is documented as a proposal rather than interface v0, and `artifacts` is not an interface v0 field. The two assertions therefore failed on valid current records and contradicted the declared contract. Under master §7.4, retain the stricter interface-v0 contract and correct the assertions; synthetic dependency/artifact validators remain separate. Reassigned this bounded test/workflow correction to OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. No production validator, schema, record, projection, or scientific-status change.
+- Action: Replace the two nonempty-data requirements with ordinary checks that each current record has no v0 schema errors and that injecting `depends_on` or `artifacts` fails with the exact `unexpected fields: <field>` diagnostic. Rename the two original test IDs and update their existing workflow list. Preserve all other original method IDs and the seven-method no-skips workflow contract.
+- Evidence: source base #817 `f41db5edeb7b2ab7b375c6ac249c3e87567117dd`; validator `tools/validate_node_status.py` reports the four current records valid in normal and optimized Python. Before correction, the two selected methods each failed on missing dependency/artifact data. After correction, focused 2/2 pass in normal and optimized Python; complete `tests.test_living_project_validation` 46 pass and 2 existing environment-dependent skips in each mode; `git diff --check` passes. Final commit/tree and current hosted results are recorded on #817.
+- Reversibility: forward-only change to the two test bodies and their existing workflow ID list, plus append-only record updates. No force, merge, or ruleset bypass.
+
+## B-004 — Restore draft state after scope check
+
+- Date: 2026-12-18 UTC.
+- Phase: status correction for main#817 at head `11b8cede0ccba96f6dd3e02242db03f3e3f0a5a`.
+- Layer: B, review-state accuracy; `scientific_effect: NONE`.
+- Conflict and decision: after the test repair passed locally, I briefly marked #817 ready without reconciling its PR-body requirement for nine-record data adoption, reader admission, strengthened checks, and legacy-fixture isolation. Re-read that canonical scope and immediately restored Draft. No merge occurred. This corrects my premature metadata transition; it does not release the still-open work.
+- Action: Retain Draft, revise the title/body so the corrected interface-v0 test contract, exact local verification, remaining scope, and hosted-check status are explicit. The code head is unchanged by this record.
+- Executor: OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy; no human review claimed.
+- Evidence: PR #817 metadata readback records open/Draft at the exact head and no merge. The prior local test/tree evidence remains bounded engineering verification only.
+- Reversibility: append-only record and editable PR metadata; no source rewrite, merge, force, or ruleset bypass.
+
+## B-005 — Repair workflow pin for the renamed fixed child source
+
+- Date: 2026-12-18 UTC.
+- Phase: hosted verification repair on #817, exact triggering head `fe7cb3a5894bc49b158153fc1a142c0bdfc61020`.
+- Layer: B, operational workflow self-integrity; `scientific_effect: NONE`.
+- Finding: Node status Actions run `50211205398`, job `154855915478`, failed with `RuntimeError: fixed child source changed`. The v0 test correction renamed two methods embedded in the fixed child source, changing its SHA-256; the two workflow pins still contained the prior source hash. The child therefore stopped before its normal/optimized test-result outputs. This is a workflow pin mismatch, not a test failure or mathematical quarantine.
+- Decision/reassignment: repair both exact fixed-source pins to the SHA-256 read from the emitted child artifact, `09de057758fec69125511c700c230c0dea945f16cb2d00eb9b4c683109085270`. Reassigned this bounded workflow correction to OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. Preserve the fixed-child hash check and its adversarial failure behavior; no schema, production, record, projection, or scientific-status change.
+- Verification: the two pin literals now match the independently observed child artifact hash; local final checks and fresh hosted outcomes are to be recorded against the resulting exact commit/tree. The `pull_request_target` intake run `50211202193` separately ended `startup_failure` with no checks, statuses, or jobs; it is an infrastructure startup failure and was not retried. No owner review, science, G5, or CBZ-0 qualification follows.
+- Reversibility: restore only the two old literals if reverting this workflow repair; retain this append and the original hosted failure evidence.
+
+## B-006 — Restore complete decision ledger after truncated transfer
+
+- Date: 2026-12-18 UTC.
+- Phase: immediate source-integrity correction for #817; affected intermediate commit `268c6ae664141513b4919242022e45220d5761a4`.
+- Layer: B, decision-record integrity; `scientific_effect: NONE`.
+- Finding: while transferring the 304,325-byte local decision ledger for B-005, the command output used to create its GitHub blob was capped at 80,039 bytes. The guarded commit `268c6ae` therefore contains an incomplete `DECISIONS.md` blob. This was detected before reporting or any merge; no other tracked file in that commit is implicated.
+- Decision/action: restore the complete ledger from the verified parent `fe7cb3a5894bc49b158153fc1a142c0bdfc61020` object, then append B-005 and this B-006 record. The corrected local blob hash is `bd4ca96e751b3f5d12982d917cb9e3b4cac4aa53` and its exact size is 304,325 bytes. Preserve commit `268c6ae` as immutable ancestry; publish a child using an expected-head guard at the observed current ref. Reassigned this correction to OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy.
+- Verification: compare the full local ledger blob SHA/size with the API-created blob, compare the full candidate tree hash to local `git write-tree`, then reread the exact updated ref and affected path. Do not infer completeness from a truncated fetch preview. No source-schema, runtime, or scientific status change.
+- Reversibility: the original full parent ledger and the incomplete intermediate commit both remain in history; correction is an append-preserving successor, not history rewriting or artifact deletion.

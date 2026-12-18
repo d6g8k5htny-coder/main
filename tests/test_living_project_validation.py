@@ -827,22 +827,29 @@ class RealRecordTests(unittest.TestCase):
     def test_real_records_match_published_projection(self):
         check_real_records_match_published_projection()
 
-    def test_real_records_dependencies_when_present(self):
-        payloads = [record for _, record in _require_real_records()]
-        if not any(record.get("depends_on") for record in payloads):
-            self.skipTest(
-                "no real record carries depends_on; dependency checks are not exercised. "
-                "depends_on is not interface v0. Dependency validation is not proof verification."
-            )
-        self.assertEqual([err for err in validate(payloads) if err[0] == "dependency"], [])
+    def test_real_records_reject_dependency_extension(self):
+        """Interface v0 rejects the proposed depends_on extension on real records."""
+        mod = _main_validator()
+        for path, record in _require_real_records():
+            with self.subTest(record=path.name):
+                self.assertEqual(mod._closed_schema_problems(record), [])
+                extended = dict(record, depends_on=[])
+                self.assertEqual(
+                    mod._closed_schema_problems(extended),
+                    ["unexpected fields: depends_on"],
+                )
 
-    def test_real_records_cited_artifacts_when_present(self):
-        records = _require_real_records()
-        cited = [artifact for _, record in records for artifact in record.get("artifacts", [])]
-        if not cited:
-            self.skipTest("no real record cites repo artifact paths; missing-artifact checks are not exercised")
-        present = frozenset(str(path.relative_to(REPO)) for path in REPO.rglob("*") if path.is_file())
-        self.assertEqual(sorted(artifact for artifact in cited if artifact not in present), [])
+    def test_real_records_reject_artifact_extension(self):
+        """Artifact paths are not a real-record interface v0 field."""
+        mod = _main_validator()
+        for path, record in _require_real_records():
+            with self.subTest(record=path.name):
+                self.assertEqual(mod._closed_schema_problems(record), [])
+                extended = dict(record, artifacts=["tools/validate_node_status.py"])
+                self.assertEqual(
+                    mod._closed_schema_problems(extended),
+                    ["unexpected fields: artifacts"],
+                )
 
     def test_real_records_fresh_against_live_source_head(self):
         records = _require_real_records()
