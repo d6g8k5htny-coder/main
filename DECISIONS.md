@@ -1916,3 +1916,43 @@ Root and independent source/document gates precede one fresh guarded candidate;
 actual fixed controls, mutation drivers, V1, Q9006 and fresh V2 remain unobserved.
 Reader9088 stays separate. No production/data/owner/schema/Graph/projection
 change, Ready/merge, current HTTP, G5, CBZ or scientific award. Scientific_effect NONE.
+### 2026-12-18 G12 interval-extension decision (06:31 UTC)
+
+Reused the registered G12 interpreter rather than creating a second fuzz harness. Added exact rational
+interval enclosures for bounded `Real.exp` and positive `Real.log`, with overlap/domain/range failures
+remaining UNSUPPORTED; exact true nontrivial checks remain CORROBORATED, never PASS, and false checks
+require certified separation. Added adverse tests and synchronized STATUS, PROOF_INDEX, BASELINE,
+GOVERNANCE and TOOLING. The stale Math- census was not rebound and no proof/status changed. Source base:
+`a94c8af2182dfccc5549ae92b158b405f4c5de4c`; branch `codex/g12-exp-log-interval-20261218`; registered
+reports `work/reports/g12-exp-log-rational-interval-20261218/`. Actual executor: OpenAI Codex chat
+`01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, source exposed to G12 tool/tests/docs only; no human review claimed;
+scientific effect NONE.
+
+### 2026-12-18 G12 publication capability handoff (06:35 UTC)
+
+Attempt 1 to publish `codex/g12-exp-log-interval-20261218` with Git returned exit 128 before authentication:
+`fatal: could not read Username for 'https://github.com': Device not configured`. This is a repository-route
+capability failure, not mathematical residue. Per the current master, no retry was made and the write was not
+routed through another executor/API. The clean local commit and registered exact-head test records remain
+preserved at the paths and hashes recorded in `work/reports/g12-exp-log-rational-interval-20261218/`.
+No PR or board comment was created; an authenticated permitted GitHub route is needed for remote review.
+Scientific effect NONE.
+
+### 2026-12-18 G12 mutation-expectation correction (10:27 UTC)
+
+Exact-head review found that the prior self-test treated every comparison-negation or equality-shift edit as an independently false control. Reproduction on the unmodified candidate tree `bae40216daa463f3c75378ad2be96ac6b89a09b1` with the valid theorem `0 < x → (x < 0 → x = 0)` showed two edited statements returning CORROBORATED: the nested antecedents are incompatible, so those edits can preserve truth. Decision: comparison edits are candidates, classified as refuted, surviving HOLDS, or invalid UNSUPPORTED; they are not counted as designated false controls. A separate exact contradiction `0 = 1` conjoined to each clean baseline is the independently justified false control. The existing positive-context weakenings remain a separate truth-preserving class. The earlier `184/184` result remains historical and does not qualify as 184 false-control kills.
+
+Repaired the active G12 interval branch in `tools/cbz/statement_fuzz.py`, its tests, and synchronized GOVERNANCE, TOOLING, STATUS, PROOF_INDEX, BASELINE and the plan. The regression reports the two nested-implication candidates as survivors while independently detecting the false control. No theorem, bound, axiom, kernel result, proof disposition, G0–G11 result or scientific status changes. This is a source repair within the same task/chat (`01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`); no ownership conflict or reassignment was present. Independent executor review is not claimed. See the registered mutation-repair run record under `work/reports/g12-exp-log-mutation-repair-20261218/`.
+
+### 2026-12-18 G12 publication route update (10:33 UTC)
+
+The initial local Git publication attempt remained unauthenticated and was not retried. The same executor created a reviewable draft through the already connected GitHub task route: [Main PR #825](https://github.com/d6g8k5htny-coder/main/pull/825), exact head `300b3197317d7a0d2b18c26c92f8c194ab9d3162`, tree `54c0e0002d73f67e603aab8f0f0f64211fe7809f`, based on Main `a94c8af2182dfccc5549ae92b158b405f4c5de4c`. At the first hosted readback, required `Public results intake` run `50276969919` was `startup_failure`; ordinary `pull_request` workflows were in progress. PR remains draft; no check was bypassed or merged. The prescribed `research-main` path was not a Git checkout, so the verified registered isolated checkout was used. Exact local runs and output hashes are in `work/reports/g12-exp-log-mutation-repair-20261218/`. This is an allowed route by the same executor, not a retry of the failed credential path or delegation to another executor. Scientific effect NONE.
+
+
+## Status conflict correction — main PR #817, 2026-12-18
+
+Conflict: current #819 carryover text and later checkpoint comment 7838724844 label #817 "intentional RED," while the exact-head task result at [#684 comment 7828764336](https://github.com/d6g8k5htny-coder/main/issues/684#issuecomment-7828764336) records the repair. Re-read #817 at head `31e8279d64fdb4a3ab64950e608ac9f46896f121` / tree `752ea0831559bc8edfee542480dd4945d932a683`; all 17 current commit check-runs succeed, while three required `Public results intake` workflow attempts still report `startup_failure` at this same head (50214570699, 50213291505, 50212895972).
+
+Decision under §7.4: retain the exact-head task result over the stale carried status. The repaired assertion cases are no longer described as intentionally red. #817 remains draft and unmerged because its required intake workflow is unresolved; no failure is rerouted, retried with unchanged credentials, or bypassed. This is an evidence/status conflict, not a mathematical disposition.
+
+Ownership: no reassignment. This correction does not transfer #817 files or alter its task owner; its existing exact source scope remains with the current #817 contributor. Executor for this appended record: OpenAI Codex, delegated for Dylan Roy, chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`; no human review claimed.

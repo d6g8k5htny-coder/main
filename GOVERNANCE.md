@@ -917,6 +917,49 @@ component installs no global CLOSED guard and does not complete the common final
 Claude Code session `session_01NMeKEismAyeqgdB4sy2NJU`; the declaration-scope repair of #752 by a successor
 lane under the owner's account; scientific effect NONE.
 
+**2026-12-18 bounded interval extension candidate (engineering evidence only).** The isolated candidate branch adds
+exact rational enclosures for `Real.exp` and positive-rational `Real.log`. `exp` uses degree-64 Taylor
+evaluation after halving to `[0, 1/2]`, the Lagrange remainder `2 r^65/65!` (using `e^(1/2) < 2`),
+range squaring, and reciprocal enclosure for negative inputs. `log` reduces a positive rational to
+`m·2^k`, `1 ≤ m < 2`, then encloses `log(m)` with the `atanh` series at `y=(m-1)/(m+1)` and its geometric
+tail bound, plus `k·log(2)`. Every operation uses `Fraction`; no floating point is admitted. An interval
+comparison returns a truth value only when the closed rational enclosures prove it; overlap is UNSUPPORTED.
+Exact `exp(0)` and `log(1)` identities remain exact PASS; other true interval-supported closed checks are
+CORROBORATED, never PASS. A false result requires ordered certified intervals and is reported FAIL with the
+interval certificate. Caps (`|x| ≤ 64` for exp, `|k| ≤ 256` and strictly positive input for log, 100,000
+rational bits) fail closed. Nested radicals, `pi`, trigonometric/hyperbolic functions, real exponents,
+nonpositive log domains and undecided overlapping comparisons remain unsupported.
+
+The initial 88-test run is retained as historical but is not a valid adverse mutation qualification: a
+nested-implication counterexample showed that a comparison-negation candidate can survive because its
+premise is impossible. Such edits are now labeled candidates rather than presumed-false controls. The
+repaired self-test injects the independently false conjunction `statement ∧ (0 = 1)`, records candidate
+outcomes as refuted, surviving HOLDS, or UNSUPPORTED, and tests positive-context truth-preserving weakenings
+separately. On the repaired package run, all 59 independent false controls were detected; 184 comparison-edit
+candidates were refuted in the six registered modules, with no candidate survivors or invalid evaluations;
+24 declared weakenings were accepted and all 15 declared statement controls failed. The regression theorem
+itself has two candidate survivors, correctly distinct from its detected false control. Normal and optimized
+unit suites each pass 89 tests. Re-run evidence for the repaired source is bound to its exact tree in the
+registered run record.
+The extension is still only G12 statement evidence. The full federation G0–G11 run
+must independently observe each gate on its final bound snapshot; G12 output cannot satisfy, replace or
+imply any G0–G11 result, theorem proof, scientific acceptance, or CBZ-0 completion. Existing unsupported
+census rows remain unsupported unless separately re-evaluated at a current source pin.
+The candidate is not integrated into Main. Publication attempt 1 through local Git failed because no HTTPS
+username was configured; that credential path was not retried. The same executor then used the connected
+GitHub route to open draft [Main PR #825](https://github.com/d6g8k5htny-coder/main/pull/825) at head
+`300b3197317d7a0d2b18c26c92f8c194ab9d3162` with source tree `54c0e0002d73f67e603aab8f0f0f64211fe7809f`.
+At the recorded hosted readback, required `Public results intake` run `50276969919` ended
+`startup_failure`; ordinary `pull_request` workflows were still in progress. The PR remains draft and no
+required check was bypassed. The registered run record binds the exact candidate commit/tree. Actual executor: OpenAI Codex, chat
+`01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, working from exact Main base
+`a94c8af2182dfccc5549ae92b158b405f4c5de4c`; implementation scope was the checked-out G12 interpreter,
+its tests and canonical status/governance/tooling documents, after reading the current owner master, task
+board, and active PR heads for reconciliation. Source SHA-256: interpreter
+`9e0b382990d7b1818c83e11aa2f5c7a955eabb87336e7c92758e96a18e1e0880`; tests
+`ce88e3bff6d0fd252ee2c17cc0c99839d50b4f14e0e78cc9a4c45943887bcda4`. No human review is claimed.
+Scientific effect NONE.
+
 ### Finite MomentTail empirical component: bounded registration
 
 **Registered 2026-10-30 00:36:59 UTC; global admission remains pending.**

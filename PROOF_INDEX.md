@@ -336,6 +336,14 @@ records the current criterion and gate boundary.
 - Empirical statement results from `tools/cbz/statement_fuzz.py` are bounded
   PASS, CORROBORATED, FAIL or UNSUPPORTED observations. They are never kernel
   evidence, proof closure, scientific alignment or scientific acceptance.
+  The unintegrated candidate adds exact-rational exp/log interval support and
+  is additional G12 tool evidence
+  only; its bounded self-tests do not rebind stale Math- census
+  rows or change any proof disposition. See the [source-scope registration](GOVERNANCE.md#empirical-statement-check-for-core-lean-arithmetic-skeletons-bounded-registration)
+  and registered exact-head run record. Its mutation self-test uses an
+  independently false exact control; comparison-edit candidates, their
+  survivors, invalid evaluations, and truth-preserving weakenings are separate
+  reported classes. None of these empirical outcomes closes a proof node.
 
 ## Unclosed federation boundary
 
