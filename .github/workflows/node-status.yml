@@ -321,7 +321,7 @@ jobs:
           from pathlib import Path
           out=Path(os.environ["RUNNER_TEMP"])/"node-status-real-seven"
           child=out/"child.py"
-          if child.is_symlink() or hashlib.sha256(child.read_bytes()).hexdigest()!='f455ff2b0e6a01b4b3d545adf063772837cf5fb8b7d81cdfdf10b80f36aec6dc':
+          if child.is_symlink() or hashlib.sha256(child.read_bytes()).hexdigest()!='09de057758fec69125511c700c230c0dea945f16cb2d00eb9b4c683109085270':
               raise RuntimeError("fixed child source changed")
           parent=json.loads((out/"interpreter.json").read_bytes())
           if sys.executable!=parent["executable"] or sys.version!=parent["version"]:
@@ -359,7 +359,7 @@ jobs:
           from pathlib import Path
           out=Path(os.environ["RUNNER_TEMP"])/"node-status-real-seven"
           child=out/"child.py"
-          if child.is_symlink() or hashlib.sha256(child.read_bytes()).hexdigest()!='f455ff2b0e6a01b4b3d545adf063772837cf5fb8b7d81cdfdf10b80f36aec6dc':
+          if child.is_symlink() or hashlib.sha256(child.read_bytes()).hexdigest()!='09de057758fec69125511c700c230c0dea945f16cb2d00eb9b4c683109085270':
               raise RuntimeError("fixed child source changed")
           parent=json.loads((out/"interpreter.json").read_bytes())
           if sys.executable!=parent["executable"] or sys.version!=parent["version"]:

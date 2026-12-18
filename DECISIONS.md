@@ -1960,3 +1960,13 @@ change, Ready/merge, current HTTP, G5, CBZ or scientific award. Scientific_effec
 - Executor: OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy; no human review claimed.
 - Evidence: PR #817 metadata readback records open/Draft at the exact head and no merge. The prior local test/tree evidence remains bounded engineering verification only.
 - Reversibility: append-only record and editable PR metadata; no source rewrite, merge, force, or ruleset bypass.
+
+## B-005 — Repair workflow pin for the renamed fixed child source
+
+- Date: 2026-12-18 UTC.
+- Phase: hosted verification repair on #817, exact triggering head `fe7cb3a5894bc49b158153fc1a142c0bdfc61020`.
+- Layer: B, operational workflow self-integrity; `scientific_effect: NONE`.
+- Finding: Node status Actions run `50211205398`, job `154855915478`, failed with `RuntimeError: fixed child source changed`. The v0 test correction renamed two methods embedded in the fixed child source, changing its SHA-256; the two workflow pins still contained the prior source hash. The child therefore stopped before its normal/optimized test-result outputs. This is a workflow pin mismatch, not a test failure or mathematical quarantine.
+- Decision/reassignment: repair both exact fixed-source pins to the SHA-256 read from the emitted child artifact, `09de057758fec69125511c700c230c0dea945f16cb2d00eb9b4c683109085270`. Reassigned this bounded workflow correction to OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy. Preserve the fixed-child hash check and its adversarial failure behavior; no schema, production, record, projection, or scientific-status change.
+- Verification: the two pin literals now match the independently observed child artifact hash; local final checks and fresh hosted outcomes are to be recorded against the resulting exact commit/tree. The `pull_request_target` intake run `50211202193` separately ended `startup_failure` with no checks, statuses, or jobs; it is an infrastructure startup failure and was not retried. No owner review, science, G5, or CBZ-0 qualification follows.
+- Reversibility: restore only the two old literals if reverting this workflow repair; retain this append and the original hosted failure evidence.
