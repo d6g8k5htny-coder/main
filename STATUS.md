@@ -2163,9 +2163,13 @@ record. Exact bounds were checked for `exp(1)`,
 `exp(-1)`, `log(2)`, and `log(1/2)` using rational inequalities. These are tool self-tests only. Existing Math-
 census rows are not rebound to this implementation or current source pins;
 the change does not complete required empirical coverage of every discovered claim and does not change any
-scientific, proof, kernel, or G0–G11 status. The candidate remains local and is not integrated. Its sole
-Git push attempt failed before authentication (`could not read Username`); no hosted run or remote PR exists.
-The registered run record binds its exact commit/tree. See
+scientific, proof, kernel, or G0–G11 status. The candidate is not integrated; draft Main PR
+[#825](https://github.com/d6g8k5htny-coder/main/pull/825) is open at head
+`300b3197317d7a0d2b18c26c92f8c194ab9d3162` and tree
+`54c0e0002d73f67e603aab8f0f0f64211fe7809f`. The initial local Git publication attempt failed before
+authentication and was not retried. The connected GitHub route opened the PR; required `Public results
+intake` run `50276969919` returned `startup_failure`, while ordinary PR workflows were in progress at the
+recorded readback. No required check was bypassed. The registered run record binds its exact commit/tree. See
 [GOVERNANCE](GOVERNANCE.md#empirical-statement-check-for-core-lean-arithmetic-skeletons-bounded-registration),
 [TOOLING](TOOLING.md#empirical-statement-check-g12-component), and the registered exact-head run record.
 

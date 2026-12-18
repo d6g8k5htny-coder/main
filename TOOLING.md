@@ -911,8 +911,12 @@ runs G0 through G11 over one bound federation snapshot.
   candidates as FAIL, surviving HOLDS, or UNSUPPORTED, and checks declared
   positive-context weakenings separately. This is G12
   evidence only: it neither establishes theorem proof nor substitutes for
-  observed G0–G11 in one final federation run. The candidate was not published:
-  its single Git push attempt failed before authentication; no hosted run exists.
+  observed G0–G11 in one final federation run. The initial Git CLI publication
+  attempt failed before authentication and was not retried. The same executor
+  used the connected GitHub route to open draft [Main PR #825](https://github.com/d6g8k5htny-coder/main/pull/825)
+  at head `300b3197317d7a0d2b18c26c92f8c194ab9d3162`; no source was integrated.
+  Its required `Public results intake` run `50276969919` returned
+  `startup_failure`; ordinary PR workflows were still running at the recorded readback.
   Source SHA-256: interpreter
   `9e0b382990d7b1818c83e11aa2f5c7a955eabb87336e7c92758e96a18e1e0880`; tests
   `ce88e3bff6d0fd252ee2c17cc0c99839d50b4f14e0e78cc9a4c45943887bcda4`.
