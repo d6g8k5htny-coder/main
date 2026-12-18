@@ -475,6 +475,16 @@ Component evidence, cached output and skipped or partial jobs cannot substitute.
 | G10 | Git/ref administration | Local root and remote census only; retained-ref disposition incomplete |
 | G11 | Tooling completeness | Workflow-scope and active-attribution repairs passed their adverse suites; 32 no-current-exercise or documentation tool candidates and final-orchestrator residue remain |
 
+## G12 exp/log interval self-test boundary — 18 December 2026
+
+An isolated G12 branch adds exact rational interval enclosures for bounded
+`Real.exp` and positive `Real.log` inputs. Its repaired 89 normal and optimized
+unit tests and the 59-target registered formal-package self-test are bounded
+component evidence only. They do not change any G0–G11 row above, attest the
+full discovered-claim census, certify a theorem, or establish a new baseline.
+See [STATUS.md](STATUS.md) and [GOVERNANCE.md](GOVERNANCE.md) for exact scope,
+limits, source and registered run custody.
+
 ## Cold-start order
 
 A fresh operator starts with [STATUS.md](STATUS.md), then reads

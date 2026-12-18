@@ -2145,6 +2145,30 @@ records commands, hosted self-verification, limits and the row field
 never a proof; a PASS is statement-level evidence only: not kernel evidence, not scientific acceptance, not
 the common G0-G11 run.
 
+### G12 exp/log interval repair — 18 December 2026
+
+The isolated continuation branch adds capped exact-rational interval enclosures for `Real.exp` and positive
+`Real.log` inputs, while retaining fail-closed outcomes for unresolved comparisons, out-of-cap values,
+nonpositive log domains, and other transcendental functions. The first 88/88 normal and optimized test runs
+and 59/59 package result are retained as historical only: a nested-implication counterexample showed the
+mutation self-test had mislabeled comparison-edit candidates as guaranteed-false controls. The repaired
+self-test injects an independent exact `0 = 1` false control, separates candidate refutations, survivors and
+unsupported outcomes, and checks truth-preserving weakenings separately. On the repaired package run, 59/59
+independent false controls were detected; 184 comparison-edit candidates were refuted in these six modules,
+with no candidate survivors or invalid evaluations; 24/24 truth-preserving weakenings were accepted; all
+15/15 declared statement controls were reported FAIL. Normal and optimized unit suites each pass 89/89.
+The nested-implication regression itself records two candidate survivors and still detects its independent
+false control. Repaired-source tests and package counts are bound to the new exact tree in the registered run
+record. Exact bounds were checked for `exp(1)`,
+`exp(-1)`, `log(2)`, and `log(1/2)` using rational inequalities. These are tool self-tests only. Existing Math-
+census rows are not rebound to this implementation or current source pins;
+the change does not complete required empirical coverage of every discovered claim and does not change any
+scientific, proof, kernel, or G0–G11 status. The candidate remains local and is not integrated. Its sole
+Git push attempt failed before authentication (`could not read Username`); no hosted run or remote PR exists.
+The registered run record binds its exact commit/tree. See
+[GOVERNANCE](GOVERNANCE.md#empirical-statement-check-for-core-lean-arithmetic-skeletons-bounded-registration),
+[TOOLING](TOOLING.md#empirical-statement-check-g12-component), and the registered exact-head run record.
+
 The finite MomentTail component is a registered bounded candidate in
 [Math PR #545](https://github.com/d6g8k5htny-coder/Math-/pull/545), exact source
 `e1cf617b6bc979b75d420f28df17ddad59426522`. In an isolated checkout of that Math

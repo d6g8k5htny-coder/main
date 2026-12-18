@@ -27,7 +27,9 @@ sample satisfies the hypotheses (possibly vacuous).
 Real arithmetic is exact: rationals as Fractions, and `Real.sqrt` of a rational as an element of the
 multi-quadratic field ℚ(√d₁, …, √dₖ) (canonical form over squarefree radicands, so equality is decided
 exactly; the sign of a nonzero element is decided by refining integer-square-root enclosures). Nested
-radicals, `Real.exp`/`log`/`pi` and real exponents are UNSUPPORTED (an interval backend may admit them).
+radicals, `Real.pi`, trigonometric/hyperbolic functions and real exponents are UNSUPPORTED. `Real.exp` and
+`Real.log` use bounded rational interval enclosures; interval-backed true statements are CORROBORATED,
+never PASS, and comparisons not separated by their enclosures are UNSUPPORTED.
 
 Measure-theoretic statements — binders `(μ : Measure Ω)`, `(W : Ω → ℝ)`, `(A : Set Ω)` over a carrier
 declared by `variable {Ω : Type*}`, instance hypotheses `[IsProbabilityMeasure μ]`, integrals `∫ x, f x ∂μ`
@@ -1377,6 +1379,8 @@ def _fmt_value(v) -> str:
         return _fmt_set(v)
     if isinstance(v, (Meas, Func, ENN)):
         return repr(v)
+    if isinstance(v, RationalInterval):
+        return f'[{_fmt(v.lo)}, {_fmt(v.hi)}]'
     return _fmt(v)
 
 
@@ -1405,6 +1409,9 @@ class Evaluator:
         self.failures = []
         self.probes = []
         self.model_n = None          # the carrier size of the current finite model, when one is in force
+        self.interval_seen = False
+        self.interval_checks = []
+        self.interval_check_count = 0
 
     def defn(self, name):
         """The definition a name written in the statement denotes (None if none; Unsupported if ambiguous)."""
@@ -1485,6 +1492,8 @@ class Evaluator:
         if isinstance(node, App):
             fn = node.fn
             if isinstance(fn, Var):
+                if fn.name in ('Real.exp', 'Real.log'):
+                    return 'Real'
                 if fn.name in env and isinstance(env[fn.name], Bound):
                     b = env[fn.name]
                     if b.type == 'Measure':
@@ -1654,7 +1663,7 @@ class Evaluator:
     def _rec(self, v):
         if isinstance(v, float):
             raise AssertionError('floating point value produced')  # pragma: no cover - A3 guard
-        if isinstance(v, (int, Fraction, Alg)) and not isinstance(v, bool):
+        if isinstance(v, (int, Fraction, Alg, RationalInterval)) and not isinstance(v, bool):
             self.values_seen.append(v)
         if isinstance(v, (list, tuple)):
             for x in v:
@@ -1679,6 +1688,19 @@ class Evaluator:
             raise Unsupported(f'operator {op} on ENNReal')
         if isinstance(a, (Meas, Func, frozenset)) or isinstance(b, (Meas, Func, frozenset)):
             raise Unsupported(f'operator {op} on a measure, function or set')
+        if isinstance(a, RationalInterval) or isinstance(b, RationalInterval):
+            if typ not in _FIELD_TYPES:
+                raise Unsupported(f'interval arithmetic at type {typ}')
+            a, b = _as_interval(a), _as_interval(b)
+            if op == '+':
+                return a + b
+            if op == '-':
+                return a - b
+            if op == '*':
+                return a * b
+            if op == '/':
+                return a / b
+            raise Unsupported(f'interval operator {op}')
         if op == '+':
             return a + b
         if op == '-':
@@ -1725,7 +1747,11 @@ class Evaluator:
         if isinstance(exp, (list, tuple, bool)):
             raise Unsupported('arithmetic on a non-numeric value')
         if exp < 0:
+            if isinstance(base, RationalInterval):
+                return (base ** (-exp)).reciprocal()
             return _inv(_pow(base, -exp))
+        if isinstance(base, RationalInterval):
+            return base ** exp
         return _pow(base, exp)
 
     def apply(self, node: App, env, typ):
@@ -1747,6 +1773,14 @@ class Evaluator:
             return self.measure_apply(env[name].value, args[0], env)
         if name in env and isinstance(env[name], Bound) and env[name].type == 'Func' and len(args) == 1:
             return self.func_apply(env[name].value, args[0], env)
+        if name == 'Real.exp' and len(args) == 1:
+            value = self.num(args[0], env, 'Real')
+            return Fraction(1) if value == 0 else _real_exp_interval(_as_interval(value))
+        if name == 'Real.log' and len(args) == 1:
+            value = self.num(args[0], env, 'Real')
+            if value == 1:
+                return Fraction(0)
+            return _real_log_interval(_as_interval(value))
         if name in _TRANSCENDENTAL:
             raise Unsupported(f'transcendental {name} is outside the exact algebraic backend')
         if name in ('.toReal', 'ENNReal.toReal') and len(args) == 1:
@@ -1791,7 +1825,8 @@ class Evaluator:
                 return _enn(self.num(args[0], env, 'ENNReal')).inverse()
             if typ not in _FIELD_TYPES:
                 raise Unsupported(f'inverse at type {typ}')
-            return _inv(self.num(args[0], env, typ))
+            value = self.num(args[0], env, typ)
+            return value.reciprocal() if isinstance(value, RationalInterval) else _inv(value)
         if name == 'List.range' and len(args) == 1:
             n = self.num(args[0], env, 'Nat')
             if n > _MAX_LOOP:
@@ -2218,6 +2253,14 @@ class Evaluator:
                     raise Unsupported(f'ordering of {typ} values')
                 a = self.num(node.left, env, typ)
                 b = self.num(node.right, env, typ)
+                if isinstance(a, RationalInterval) or isinstance(b, RationalInterval):
+                    ia, ib = _as_interval(a), _as_interval(b)
+                    relation = _interval_relation(node.op, ia, ib)
+                    self.interval_seen = True
+                    self.interval_check_count += 1
+                    if len(self.interval_checks) < 8:
+                        self.interval_checks.append(f'{_fmt_value(ia)} {node.op} {_fmt_value(ib)}: {relation}')
+                    return relation
                 if isinstance(a, (list, tuple, bool)) or isinstance(b, (list, tuple, bool)):
                     if node.op == '=':
                         return a == b
@@ -2341,7 +2384,7 @@ def _match(pat, v):
 # by the canonical form (the √d for distinct squarefree d are linearly independent over ℚ, so an element is
 # zero iff every coefficient is zero). The sign of a nonzero element is decided by refining rational
 # enclosures of the √d (integer square roots), never by floating point. Nested radicals (√ of an irrational
-# value) and transcendental functions are outside this backend and reported UNSUPPORTED.
+# value) and transcendental functions other than the bounded Real.exp/log routines below are unsupported.
 
 _SMALL_PRIMES = None
 
@@ -2704,6 +2747,169 @@ def _real_sqrt(v):
     return coeff if d == 1 else Alg({d: coeff}, canonical)
 
 
+@dataclasses.dataclass(frozen=True)
+class RationalInterval:
+    """Closed rational enclosure. It is evidence for a comparison, never an exact real value."""
+    lo: Fraction
+    hi: Fraction
+
+    def __post_init__(self):
+        if self.lo > self.hi:
+            raise ValueError('reversed interval')
+        if max(_bits(self.lo), _bits(self.hi)) > 100_000:
+            raise Infeasible('rational interval exceeds the exact-size cap')
+
+    def __add__(self, other):
+        other = _as_interval(other)
+        return RationalInterval(self.lo + other.lo, self.hi + other.hi)
+
+    def __neg__(self):
+        return RationalInterval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-_as_interval(other))
+
+    def __mul__(self, other):
+        other = _as_interval(other)
+        products = (self.lo * other.lo, self.lo * other.hi, self.hi * other.lo, self.hi * other.hi)
+        return RationalInterval(min(products), max(products))
+
+    def reciprocal(self):
+        if self.lo <= 0 <= self.hi:
+            raise Unsupported('interval reciprocal contains zero')
+        return RationalInterval(1 / self.hi, 1 / self.lo)
+
+    def __truediv__(self, other):
+        return self * _as_interval(other).reciprocal()
+
+    def __pow__(self, exponent):
+        if exponent < 0:
+            return (self ** (-exponent)).reciprocal()
+        if exponent == 0:
+            return RationalInterval(Fraction(1), Fraction(1))
+        if exponent % 2 == 0 and self.lo <= 0 <= self.hi:
+            return RationalInterval(Fraction(0), max(abs(self.lo), abs(self.hi)) ** exponent)
+        vals = (self.lo ** exponent, self.hi ** exponent)
+        return RationalInterval(min(vals), max(vals))
+
+    def __str__(self):
+        return f'[{self.lo}, {self.hi}]'
+
+
+def _as_interval(value):
+    if isinstance(value, RationalInterval):
+        return value
+    if isinstance(value, (int, Fraction)) and not isinstance(value, bool):
+        exact = Fraction(value)
+        return RationalInterval(exact, exact)
+    raise Unsupported('interval enclosure of a non-rational algebraic value')
+
+
+def _interval_relation(op, a, b):
+    """Return a relation only when the two closed enclosures prove it; overlap is inconclusive."""
+    if op == '=':
+        if a.lo == a.hi == b.lo == b.hi:
+            return True
+        if a.hi < b.lo or b.hi < a.lo:
+            return False
+    elif op == '≠':
+        if a.hi < b.lo or b.hi < a.lo:
+            return True
+        if a.lo == a.hi == b.lo == b.hi:
+            return False
+    elif op == '<':
+        if a.hi < b.lo:
+            return True
+        if a.lo >= b.hi:
+            return False
+    elif op == '≤':
+        if a.hi <= b.lo:
+            return True
+        if a.lo > b.hi:
+            return False
+    elif op == '>':
+        return _interval_relation('<', b, a)
+    elif op == '≥':
+        return _interval_relation('≤', b, a)
+    else:
+        raise Unsupported(f'interval comparison {op}')
+    raise Unsupported(f'overlapping intervals do not decide {op}: {a} and {b}')
+
+
+def _exp_point(x):
+    """Taylor enclosure for exp(x), with exact Lagrange remainder and bounded range reduction."""
+    x = Fraction(x)
+    if abs(x) > 64:
+        raise Infeasible('Real.exp argument exceeds interval range cap |x| ≤ 64')
+    if x < 0:
+        return _exp_point(-x).reciprocal()
+    k, reduced = 0, x
+    while reduced > Fraction(1, 2):
+        reduced /= 2
+        k += 1
+        if k > 8:
+            raise Infeasible('Real.exp range-reduction cap exceeded')
+    # For 0 ≤ r ≤ 1/2, the degree-64 Taylor remainder is at most
+    # 2*r^65/65!: e^c < 2 for c ≤ 1/2, and the Lagrange form is exact.
+    term, total = Fraction(1), Fraction(1)
+    for n in range(1, 65):
+        term *= reduced / n
+        total += term
+    remainder = 2 * reduced ** 65 / _factorial_exact(65)
+    out = RationalInterval(total, total + remainder)
+    for _ in range(k):
+        out = out * out
+    return out
+
+
+def _real_exp_interval(x):
+    return RationalInterval(_exp_point(x.lo).lo, _exp_point(x.hi).hi)
+
+
+def _log_unit_point(x):
+    """Enclose log(x) for 1 ≤ x ≤ 2 by the positive atanh series and its geometric tail bound."""
+    y = (x - 1) / (x + 1)
+    total = sum((2 * y ** (2 * n + 1) / (2 * n + 1) for n in range(80)), Fraction(0))
+    tail = 2 * y ** 161 / (161 * (1 - y * y))
+    return RationalInterval(total, total + tail)
+
+
+def _log_point(x):
+    x = Fraction(x)
+    if x <= 0:
+        raise Unsupported('Real.log interval requires a strictly positive rational')
+    k = 0
+    m = x
+    while m >= 2:
+        m /= 2
+        k += 1
+        if k > 256:
+            raise Infeasible('Real.log exponent range cap exceeded')
+    while m < 1:
+        m *= 2
+        k -= 1
+        if k < -256:
+            raise Infeasible('Real.log exponent range cap exceeded')
+    lm = _log_unit_point(m)
+    if k == 0:
+        return lm
+    l2 = _log_unit_point(Fraction(2))
+    return lm + RationalInterval(Fraction(k), Fraction(k)) * l2
+
+
+def _real_log_interval(x):
+    if x.lo <= 0:
+        raise Unsupported('Real.log interval is not bounded strictly above zero')
+    return RationalInterval(_log_point(x.lo).lo, _log_point(x.hi).hi)
+
+
+def _factorial_exact(n):
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
 # --------------------------------------------------------------------------------------------
 # Theorem evaluation with quantifier enumeration and boundary probes
 # --------------------------------------------------------------------------------------------
@@ -2769,12 +2975,19 @@ def evaluate_theorem(module: Module, thm: Theorem, seed: int = 1, samples: int =
         quantified = ev.instances > 0 or ev.vacuous
         if not ok:
             detail = ('fails at ' + ', '.join(ev.failures)) if ev.failures else 'closed statement evaluated false'
+            if ev.interval_checks:
+                detail += '; rational interval certificate: ' + '; '.join(ev.interval_checks)
             return EvalResult('FAIL', detail, ev.instances if quantified else 1, False, ev.probes, ev.values_seen)
         if quantified:
             detail = f'holds on all {ev.instances} quantified instances' + (' (an empty domain: vacuous)' if ev.vacuous else '')
         else:
             detail = 'closed statement evaluated true'
-        return EvalResult('PASS', detail, ev.instances if quantified else 1, ev.vacuous, ev.probes, ev.values_seen)
+        if ev.interval_checks:
+            detail += '; rational interval certificate: ' + '; '.join(ev.interval_checks)
+        status = 'CORROBORATED' if ev.interval_seen else 'PASS'
+        if ev.interval_seen:
+            detail += ' (interval-backed empirical evidence; not a proof)'
+        return EvalResult(status, detail, ev.instances if quantified else 1, ev.vacuous, ev.probes, ev.values_seen)
     except Unsupported as e:
         return EvalResult('UNSUPPORTED', str(e), 0, False, [], ev.values_seen)
     except _EVAL_ERRORS as e:
@@ -3144,6 +3357,8 @@ def _evaluate_sampled(module: Module, thm: Theorem, seed: int, samples: int) -> 
         detail = (f'holds on {accepted} sampled instances satisfying the hypotheses ({rejected} draws rejected by the '
                   f'hypotheses, {infeasible} infeasible, seed {seed}): sampling is admitted evidence of the statement, '
                   'not a proof of it')
+        if ev.interval_check_count:
+            detail += f'; rational interval comparisons used: {ev.interval_check_count}'
         if accepted * 4 < samples:
             detail += f' — WEAK: only {accepted} instances, the hypotheses are hard to hit by sampling'
             sampling['weak'] = True
@@ -3178,10 +3393,12 @@ def _walk_comparisons(stmt, visit):
 
 
 def required_mutants(stmt, typing=None):
-    """Class 1 — guaranteed-false mutants: false whenever the original is true. A comparison replaced by
-    its negation (one conjunct at a time), and the right-hand literal of an equality shifted by one — only
-    where the left-hand side is numeric (``typing(node)``): `weightedLaw μ W = 0` compares measures, and
-    `= 1` there is not a Lean term. Every one of these must be reported FAIL."""
+    """Generate comparison-edit candidates, not presumed-false controls.
+
+    Replacing one comparison by its negation, or shifting an equality literal, can preserve a whole
+    theorem through surrounding implications. The evaluator's result for these candidates is recorded
+    as FAIL, a surviving HOLDS result, or UNSUPPORTED; none is a designated false control by itself.
+    """
     out = []
 
     def visit(node, rebuild):
@@ -3225,31 +3442,57 @@ def weakening_mutants(stmt):
 
 
 def mutation_selftest(module: Module, evaluate=evaluate_theorem):
-    """Harness control (unmutated set PASS or CORROBORATED) + class 1 (must FAIL) + class 2 (must hold). An
-    UNSUPPORTED or errored mutant is a survivor / a rejection, never a kill. Mutants keep the theorem's
-    binders: a class-1 mutant of a sampled statement is false at every instance, so sampling must refute it;
-    a class-2 weakening stays true at every instance, so sampling must not."""
+    """Check a clean baseline, a separately justified false control, candidates, and true weakenings.
+
+    The designated false control conjoins the baseline statement with the exact contradiction `0 = 1`, so
+    its falsity is independent of comparison-mutation context. Comparison edits are candidates only: nested logical
+    context can make one truth-preserving. Their HOLDS, FAIL, and UNSUPPORTED outcomes remain distinct.
+    The declared weakenings are checked separately because their positive-context transformations are
+    truth-preserving by construction.
+    """
     baseline = [(t, evaluate(module, t)) for t in module.theorems]
     control_passed = all(r.status in HOLDS for _, r in baseline)
-    mutants = weakenings = 0
-    survivor_list, rejected = [], []
+    false_controls = false_controls_killed = 0
+    false_control_survivors, false_control_invalid = [], []
+    candidate_mutations = weakenings = 0
+    survivor_list, candidate_invalid, rejected = [], [], []
     for thm, res in baseline:
         if res.status not in HOLDS or thm.statement is None:
             continue
+        false_controls += 1
+        false_control = dataclasses.replace(
+            thm, statement=BinOp('∧', thm.statement, BinOp('=', Num(0), Num(1))), error=None)
+        false_result = evaluate(module, false_control)
+        if false_result.status == 'FAIL':
+            false_controls_killed += 1
+        elif false_result.status in HOLDS:
+            false_control_survivors.append({'theorem': thm.name, 'status': false_result.status})
+        else:
+            false_control_invalid.append({'theorem': thm.name, 'status': false_result.status})
         for label, mutated in required_mutants(thm.statement, _static_typing(module, thm)):
-            mutants += 1
+            candidate_mutations += 1
             r = evaluate(module, dataclasses.replace(thm, statement=mutated, error=None))
-            if r.status != 'FAIL':
+            if r.status in HOLDS:
                 survivor_list.append({'theorem': thm.name, 'mutant': label, 'status': r.status})
+            elif r.status != 'FAIL':
+                candidate_invalid.append({'theorem': thm.name, 'mutant': label, 'status': r.status})
         for label, mutated in weakening_mutants(thm.statement):
             weakenings += 1
             r = evaluate(module, dataclasses.replace(thm, statement=mutated, error=None))
             if r.status not in HOLDS:
                 rejected.append({'theorem': thm.name, 'mutant': label, 'status': r.status})
     return {'theorems': len(baseline), 'control_passed': control_passed,
-            'mutants': mutants, 'killed': mutants - len(survivor_list), 'survivors': survivor_list,
+            'false_controls': false_controls, 'false_controls_killed': false_controls_killed,
+            'false_control_survivors': false_control_survivors,
+            'false_control_invalid': false_control_invalid,
+            'candidate_mutations': candidate_mutations,
+            'candidate_mutations_refuted': candidate_mutations - len(survivor_list) - len(candidate_invalid),
+            'survivors': survivor_list, 'candidate_mutation_survivors': len(survivor_list),
+            'candidate_mutation_invalid': len(candidate_invalid), 'candidate_invalid': candidate_invalid,
             'weakenings': weakenings, 'weakenings_rejected': rejected,
-            'harness_ok': control_passed and not survivor_list and not rejected and mutants > 0}
+            'harness_ok': control_passed and false_controls > 0 and
+            false_controls_killed == false_controls and not false_control_survivors and
+            not false_control_invalid and not candidate_invalid and not rejected and candidate_mutations > 0}
 
 
 def declared_controls(source: str, module_rel: str, controls: dict):
@@ -3472,8 +3715,14 @@ def main(argv=None):
     summary = {k: report[k] for k in ('package_root', 'targets', 'status_counts', 'unregistered_theorems', 'sampling',
                                       'sampling_totals', 'exit_code')}
     if a.selftest:
-        summary['selftest'] = {rel: {k: v for k, v in s.items() if k not in ('survivors', 'weakenings_rejected')}
-                               | {'survivors': len(s['survivors']), 'weakenings_rejected': len(s['weakenings_rejected'])}
+        summary['selftest'] = {rel: {k: v for k, v in s.items() if k not in (
+            'survivors', 'candidate_invalid', 'false_control_survivors', 'false_control_invalid',
+            'weakenings_rejected')}
+                               | {'survivors': len(s['survivors']),
+                                  'candidate_invalid': len(s['candidate_invalid']),
+                                  'false_control_survivors': len(s['false_control_survivors']),
+                                  'false_control_invalid': len(s['false_control_invalid']),
+                                  'weakenings_rejected': len(s['weakenings_rejected'])}
                                for rel, s in report['selftest'].items()}
         dc = report['declared_controls']
         summary['declared_controls'] = {

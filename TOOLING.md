@@ -899,6 +899,39 @@ runs G0 through G11 over one bound federation snapshot.
   not kernel proof or scientific acceptance. G12 is registered context, not a
   replacement for the required final G0–G11 pass.
 
+- **2026-12-18 unintegrated candidate:** exact rational interval enclosures in the local candidate support
+  `Real.exp` and positive-rational `Real.log` within explicit range/bit caps.
+  Taylor/Lagrange and atanh-series tail bounds are documented in GOVERNANCE.md.
+  All true interval-backed results remain CORROBORATED (never PASS); a false
+  result is emitted only from separated certified intervals, and overlap or
+  unsupported domains fail closed. Initial self-verification was 88 unit tests
+  in normal and optimized modes plus the registered package self-test and
+  mutation self-test, all bound to the implementation commit/tree. The self-test injects
+  an independently false `statement ∧ (0 = 1)` control, records comparison-edit
+  candidates as FAIL, surviving HOLDS, or UNSUPPORTED, and checks declared
+  positive-context weakenings separately. This is G12
+  evidence only: it neither establishes theorem proof nor substitutes for
+  observed G0–G11 in one final federation run. The candidate was not published:
+  its single Git push attempt failed before authentication; no hosted run exists.
+  Source SHA-256: interpreter
+  `9e0b382990d7b1818c83e11aa2f5c7a955eabb87336e7c92758e96a18e1e0880`; tests
+  `ce88e3bff6d0fd252ee2c17cc0c99839d50b4f14e0e78cc9a4c45943887bcda4`.
+
+- **Mutation-contract repair:** the first 88-test result is not a valid adverse
+  mutation qualification. A nested-implication counterexample showed that a
+  comparison-negation candidate can survive because its premise is impossible;
+  therefore those edits are candidates, not independently false controls.
+  The repaired self-test detects a separate exact `0 = 1` false control and
+  reports candidate survivors and invalid evaluations distinctly. On the
+  repaired exact tree, 89/89 unit tests pass in both modes; the 59-target
+  package reports 59/59 PASS, detects 59/59 independent false controls,
+  evaluates 184/184 comparison-edit candidates as refuted (no candidate
+  survivor or invalid evaluation in those modules), accepts 24/24 declared
+  truth-preserving weakenings, and reports all 15/15 declared statement
+  controls FAIL. The nested-implication regression records two candidate
+  survivors while its independent false control is detected. Candidate counts
+  are not counts of independently false controls.
+
 ## Additional active bounded tools
 
 ### Architecture producer identity binding

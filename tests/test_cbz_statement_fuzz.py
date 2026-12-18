@@ -157,7 +157,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(any(p['holds'] is False for p in r.probes))
 
     def test_unsupported_constructs_fail_closed(self):
-        self.assertEqual(self.ev('Real.exp 1 < 3').status, 'UNSUPPORTED')
+        self.assertEqual(self.ev('Real.exp 1 < 3').status, 'CORROBORATED')
         self.assertEqual(self.ev('∀ x : Nat, x + 0 = x').status, 'UNSUPPORTED')   # unbounded domain
         self.assertEqual(self.ev('undefinedName 3 = 4').status, 'UNSUPPORTED')
 
@@ -245,11 +245,13 @@ class ModuleTests(unittest.TestCase):
 
 
 class MutationSelfTests(unittest.TestCase):
-    def test_every_mutant_of_a_true_statement_is_detected(self):
+    def test_candidate_mutations_and_independent_false_controls_are_separate(self):
         m = sf.parse_module(LEDGER)
         report = sf.mutation_selftest(m)
-        self.assertGreaterEqual(report['mutants'], 10)
-        self.assertEqual(report['survivors'], [])
+        self.assertGreaterEqual(report['candidate_mutations'], 10)
+        self.assertEqual(report['candidate_mutation_survivors'], len(report['survivors']))
+        self.assertGreater(report['false_controls'], 0)
+        self.assertEqual(report['false_controls_killed'], report['false_controls'])
         self.assertTrue(report['control_passed'])
 
     def test_truth_preserving_weakenings_must_pass_not_fail(self):
@@ -259,7 +261,8 @@ class MutationSelfTests(unittest.TestCase):
         report = sf.mutation_selftest(m)
         self.assertEqual(report['weakenings'], 1)
         self.assertEqual(report['weakenings_rejected'], [])
-        self.assertEqual(report['mutants'], 1)          # the one guaranteed-false mutant: 58 * 9 ≥ 23 ^ 2
+        self.assertEqual(report['candidate_mutations'], 1)          # one comparison-edit candidate
+        self.assertEqual(report['false_controls_killed'], report['false_controls'])
         self.assertTrue(report['harness_ok'])
 
     def test_declared_manifest_controls_must_fail(self):
@@ -277,15 +280,16 @@ class MutationSelfTests(unittest.TestCase):
         self.assertNotIn('not_applicable', report)                              # another module
         self.assertTrue(report['_summary']['all_statement_controls_fail'])
 
-    def test_unsupported_mutant_is_a_survivor_not_a_kill(self):
+    def test_unsupported_candidate_is_invalid_and_never_a_kill(self):
         m = sf.parse_module('theorem t : 1 + 1 = 2 := by decide\n')
         def evaluate(module, thm):
             if thm.name == 't' and isinstance(thm.statement, sf.BinOp) and thm.statement.op == '=':
                 return sf.EvalResult('PASS', 'baseline', 1, False, [], [])
             return sf.EvalResult('UNSUPPORTED', 'cannot read the mutant', 0, False, [], [])
         report = sf.mutation_selftest(m, evaluate=evaluate)
-        self.assertEqual(report['killed'], 0)
-        self.assertIn('UNSUPPORTED', [x['status'] for x in report['survivors']])   # recorded, never a kill
+        self.assertEqual(report['candidate_mutations_refuted'], 0)
+        self.assertIn('UNSUPPORTED', [x['status'] for x in report['candidate_invalid']])
+        self.assertEqual(report['candidate_mutation_invalid'], len(report['candidate_invalid']))
         self.assertFalse(report['harness_ok'])
 
     def test_a_broken_evaluator_is_caught_by_the_control(self):
@@ -451,8 +455,8 @@ class RealBinderTests(unittest.TestCase):
                                        'theorem u (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) : r ^ 4 ≤ r ^ 3 := by nlinarith'))
         report = sf.mutation_selftest(module)
         self.assertTrue(report['control_passed'])
-        self.assertEqual(report['killed'], report['mutants'])
-        self.assertGreaterEqual(report['mutants'], 2)
+        self.assertEqual(report['candidate_mutations_refuted'], report['candidate_mutations'])
+        self.assertGreaterEqual(report['candidate_mutations'], 2)
         self.assertEqual(report['weakenings_rejected'], [])
         self.assertTrue(report['harness_ok'])
 
@@ -492,10 +496,60 @@ class ExactRealAlgebraTests(unittest.TestCase):
         self.assertEqual(self.ev('(9 : ℝ) ^ (1 / 2) = 1').status, 'PASS')          # the exponent 1/2 is a Nat: 0
         self.assertEqual(self.ev('(9 : ℝ) ^ (1 / 2 : ℝ) = 3').status, 'UNSUPPORTED')   # rpow
 
-    def test_transcendental_and_nested_radicals_stay_unsupported(self):
-        self.assertEqual(self.ev('Real.exp 0 = 1').status, 'UNSUPPORTED')
+    def test_exp_log_rational_intervals_corrobate_and_falsify_without_floats(self):
+        # Exact identities remain exact; nontrivial exp/log expressions use rigorous rational bounds.
+        exp_one = sf._real_exp_interval(sf.RationalInterval(sf.Fraction(1), sf.Fraction(1)))
+        exp_minus_one = sf._real_exp_interval(sf.RationalInterval(sf.Fraction(-1), sf.Fraction(-1)))
+        log_two = sf._real_log_interval(sf.RationalInterval(sf.Fraction(2), sf.Fraction(2)))
+        log_half = sf._real_log_interval(sf.RationalInterval(sf.Fraction(1, 2), sf.Fraction(1, 2)))
+        self.assertLessEqual(sf.Fraction(2718, 1000), exp_one.lo)
+        self.assertLessEqual(exp_one.hi, sf.Fraction(2719, 1000))
+        self.assertLessEqual(sf.Fraction(367, 1000), exp_minus_one.lo)
+        self.assertLessEqual(exp_minus_one.hi, sf.Fraction(368, 1000))
+        self.assertLessEqual(sf.Fraction(693, 1000), log_two.lo)
+        self.assertLessEqual(log_two.hi, sf.Fraction(694, 1000))
+        self.assertLessEqual(sf.Fraction(-694, 1000), log_half.lo)
+        self.assertLessEqual(log_half.hi, sf.Fraction(-693, 1000))
+        self.assertEqual(self.ev('Real.exp 0 = 1').status, 'PASS')
+        self.assertEqual(self.ev('Real.log 1 = 0').status, 'PASS')
+        true = self.ev('Real.exp 1 > 2 ∧ Real.log 2 > 69 / 100 ∧ Real.log 2 < 7 / 10')
+        self.assertEqual(true.status, 'CORROBORATED', true.detail)
+        self.assertIn('interval', true.detail.lower())
+        self.assertFalse(any(isinstance(v, float) for v in true.values))
+        false = self.ev('Real.exp 1 < 2')
+        self.assertEqual(false.status, 'FAIL', false.detail)
+        self.assertIn('interval', false.detail.lower())
+        self.assertTrue(any(isinstance(v, sf.RationalInterval) for v in false.values))
+
+    def test_interval_backend_fails_closed_on_ambiguous_or_unsupported_inputs(self):
+        ambiguous = self.ev('Real.exp 1 = Real.exp 1')
+        self.assertEqual(ambiguous.status, 'UNSUPPORTED')
+        self.assertIn('overlap', ambiguous.detail.lower())
+        self.assertEqual(self.ev('Real.log 0 = 0').status, 'UNSUPPORTED')
+        self.assertEqual(self.ev('Real.sin 1 = 0').status, 'UNSUPPORTED')
+        self.assertEqual(self.ev('Real.exp (1000 : ℝ) > 0').status, 'UNSUPPORTED')
         self.assertEqual(self.ev('Real.sqrt (Real.sqrt 2) < 2').status, 'UNSUPPORTED')
         self.assertIn('nested radical', self.ev('Real.sqrt (Real.sqrt 2) < 2').detail)
+
+    def test_interval_harness_mutation_control_distinguishes_false_and_truth_preserving_changes(self):
+        module = sf.parse_module(after('', 'theorem t : Real.exp 1 > 2 := by norm_num'))
+        report = sf.mutation_selftest(module)
+        self.assertTrue(report['control_passed'])
+        self.assertTrue(report['harness_ok'])
+        self.assertEqual(report['candidate_mutations_refuted'], report['candidate_mutations'])
+        self.assertEqual(report['weakenings_rejected'], [])
+
+    def test_context_dependent_candidate_mutations_are_not_misreported_as_false_controls(self):
+        # Both candidate edits remain true because the nested implication's premise is impossible under
+        # the outer premise. They are survivors, not false-control kills; the independent `False` control
+        # must still be detected.
+        module = sf.parse_module(after('', 'theorem t (x : ℝ) : 0 < x → (x < 0 → x = 0) := by intro h1 h2; linarith'))
+        report = sf.mutation_selftest(module)
+        self.assertTrue(report['control_passed'])
+        self.assertEqual(report['false_controls_killed'], report['false_controls'])
+        self.assertGreater(report['candidate_mutation_survivors'], 0)
+        self.assertEqual(report['candidate_mutation_invalid'], 0)
+        self.assertTrue(report['harness_ok'])
 
     def test_roots_of_radicands_beyond_exact_factoring_stay_exact_but_never_guess_zero(self):
         # 10^47 + 3 cannot be split into square and squarefree parts within the deterministic primality range;
@@ -561,8 +615,8 @@ class SampledBinderSemanticsTests(unittest.TestCase):
         self.assertEqual(r.status, 'UNSUPPORTED')
         self.assertIn('hp', r.detail)
         r = self.ev('(x : ℝ) (hx : Real.exp x > 0)', 'x = x')
-        self.assertEqual(r.status, 'UNSUPPORTED')
-        self.assertIn('Real.exp', r.detail)
+        self.assertEqual(r.status, 'CORROBORATED')
+        self.assertIn('interval', r.detail.lower())
 
     def test_type_tokens_inside_a_binder_type_are_types_not_hypotheses(self):
         for b in ('(x : ℝ≥0)', '(n : ℕ+)', '(v : Fin 3 → ℝ)'):
@@ -764,8 +818,8 @@ class FiniteModelTests(unittest.TestCase):
         module = sf.parse_module(after(FM, 'theorem t ' + self.MARKOV + ' : (μ A).toReal ≤ (∫ x, Y x ∂μ) / a := by sorry'))
         report = sf.mutation_selftest(module)
         self.assertTrue(report['control_passed'])
-        self.assertEqual(report['killed'], report['mutants'])
-        self.assertGreaterEqual(report['mutants'], 1)
+        self.assertEqual(report['candidate_mutations_refuted'], report['candidate_mutations'])
+        self.assertGreaterEqual(report['candidate_mutations'], 1)
         self.assertTrue(report['harness_ok'])
 
 
