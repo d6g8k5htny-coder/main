@@ -1949,3 +1949,14 @@ change, Ready/merge, current HTTP, G5, CBZ or scientific award. Scientific_effec
 - Action: Replace the two nonempty-data requirements with ordinary checks that each current record has no v0 schema errors and that injecting `depends_on` or `artifacts` fails with the exact `unexpected fields: <field>` diagnostic. Rename the two original test IDs and update their existing workflow list. Preserve all other original method IDs and the seven-method no-skips workflow contract.
 - Evidence: source base #817 `f41db5edeb7b2ab7b375c6ac249c3e87567117dd`; validator `tools/validate_node_status.py` reports the four current records valid in normal and optimized Python. Before correction, the two selected methods each failed on missing dependency/artifact data. After correction, focused 2/2 pass in normal and optimized Python; complete `tests.test_living_project_validation` 46 pass and 2 existing environment-dependent skips in each mode; `git diff --check` passes. Final commit/tree and current hosted results are recorded on #817.
 - Reversibility: forward-only change to the two test bodies and their existing workflow ID list, plus append-only record updates. No force, merge, or ruleset bypass.
+
+## B-004 — Restore draft state after scope check
+
+- Date: 2026-12-18 UTC.
+- Phase: status correction for main#817 at head `11b8cede0ccba96f6dd3e02242db03f3e3f0a5a`.
+- Layer: B, review-state accuracy; `scientific_effect: NONE`.
+- Conflict and decision: after the test repair passed locally, I briefly marked #817 ready without reconciling its PR-body requirement for nine-record data adoption, reader admission, strengthened checks, and legacy-fixture isolation. Re-read that canonical scope and immediately restored Draft. No merge occurred. This corrects my premature metadata transition; it does not release the still-open work.
+- Action: Retain Draft, revise the title/body so the corrected interface-v0 test contract, exact local verification, remaining scope, and hosted-check status are explicit. The code head is unchanged by this record.
+- Executor: OpenAI/Codex chat `01a0bbb5-2fcb-77f0-b78b-4d220ddd7ab2`, delegated for Dylan Roy; no human review claimed.
+- Evidence: PR #817 metadata readback records open/Draft at the exact head and no merge. The prior local test/tree evidence remains bounded engineering verification only.
+- Reversibility: append-only record and editable PR metadata; no source rewrite, merge, force, or ruleset bypass.
