@@ -2283,3 +2283,17 @@ The machine catalog at [`meta-framework/registry.json`](https://github.com/d6g8k
 ## Reading rule
 
 When a reviewed child result imports a parent that remains AMEND or open, keep those facts separate. “ACCEPT — scoped” never means “everything upstream and downstream is accepted.”
+
+## Pin-aware Layer A composition candidate — 19 December 2026
+
+Added `tools/cbz/layer_a_federation_scan.py` to compose the current dynamic
+federation graph with exact-vector Layer A scans for every vector repository.
+The companion unit/mutation commands and exact component boundary are
+registered in [TOOLING](TOOLING.md#pin-aware-layer-a-source-composition-g1-component)
+and [GOVERNANCE](GOVERNANCE.md#pin-aware-layer-a-composition--g1-component-boundary).
+This candidate fails closed on incomplete topology or source identity. It
+reports G1 component evidence only; semantic mathematical review remains
+unperformed and G0–G11/CBZ-0 remain open. The current cold-start contract still
+has no published final vector/tag, so no full federation-vector execution is
+claimed. Exact local source/test bindings are retained in the registered
+reconciliation report outside the source tree.

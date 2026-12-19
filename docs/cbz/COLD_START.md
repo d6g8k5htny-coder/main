@@ -161,7 +161,7 @@ the final vector, full declared domain and one observed final run.
 | Gate | Executable component / exact command | Remaining final obligation |
 |---|---|---|
 | G0 | main: python3.11 -B -S -m unittest tests.test_cbz_layer_a_scan tests.test_cbz_auditor_hardening tests.test_cbz_layer_a_scan_mutants tests.test_cbz_a3_float_census; repeat with -O | All admitted certifier self-tests/mutations, including package compiled auditors |
-| G1 | main: python3.11 -B -S tools/cbz/layer_a_scan.py --git REPOSITORY --rev EXACT_COMMIT --fail-on all --json EXTERNAL.json; Python signal inventory: python3.11 -B -S tools/cbz/a3_float_census.py --git REPOSITORY --rev EXACT_COMMIT --json EXTERNAL.json | Complete pin-aware owned/child domain and semantic mathematical review; an AST zero does not certify exact arithmetic |
+| G1 | main: `python3.11 -B -S tools/cbz/layer_a_federation_scan.py --root "$CBZ_ROOT" --vector "$CBZ_VECTOR" --seed d6g8k5htny-coder/Universal-Law-Workspace --json "$CBZ_EVIDENCE/g1-layer-a.json"`; Python signal inventory: `python3.11 -B -S tools/cbz/a3_float_census.py --git REPOSITORY --rev EXACT_COMMIT --json EXTERNAL.json` | The new tool composes dynamic pins/children with exact-revision Layer A blob scans. Complete owned/child domain and semantic mathematical review are still required; an AST zero does not certify exact arithmetic. |
 | G2/G3/G4 | main: python3.11 -B -S tools/formal_gate_check.py --run-lean; Math-: LEAN_NUM_THREADS=2 python3.11 -B -S formal/gate.py --execute | All declared closed packages, exact compiled inventories/types/axioms, no receipt-source substitution |
 | G5 | main: python3.11 -B -S -m unittest discover -s tests -v; repeat with -O; prepared Node command above; Math-: python3.11 -B -S -m unittest discover -s tests -v; repeat with -O | Full active federation suite and explicit dormant quarantine contract, optional/container coverage and all declared package suites |
 | G6 | G0 source mutations; main replay helper: cd cbz/evidence/kernel/additional/replay-tool then python3.11 -B -S run_mutations.py --output NEW_EXTERNAL; Math downstream and meta-framework: documented run_validation.py campaigns | Every declared mutation target/threshold, intended assertion failures only |
@@ -172,9 +172,12 @@ the final vector, full declared domain and one observed final run.
 | G11 | New Node helper self-tests above; census/replay/canonical tests below; every modified tool's registered verification | Registry completeness and no abandoned tool stubs across the exact final source vector |
 
 ULW gitlinks deliberately fail the standalone lexical scanner. Do not suppress
-or skip them. A passing pin check and independent child scans must be composed
-by an admitted pin-aware domain tool before claiming global G1. This composition
-was a recorded tool gap at this checkpoint.
+or skip them. The `layer_a_federation_scan.py` component now composes the
+dynamic graph and exact vector with per-commit scans, rejecting any Gitlink
+that cannot resolve to exactly one reached vector child. Its status is only
+`G1_COMPONENT_ONLY`: it does not interpret A3 findings or perform the required
+semantic mathematical review, and it cannot establish global G1 or the final
+G0–G11 run. See its exact self-tests and limits in [TOOLING](../../TOOLING.md).
 
 Source census, from main (output outside all twelve clones):
 

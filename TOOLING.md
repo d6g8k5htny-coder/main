@@ -881,6 +881,52 @@ runs G0 through G11 over one bound federation snapshot.
   It does not elaborate Lean, expand macros, prove declarations or complete
   G2–G4. See [tools/cbz_drift/README.md](tools/cbz_drift/README.md).
 
+## Pin-aware Layer A source composition (G1 component)
+
+- **Purpose:** compose the dynamic drift-crawler graph with exact-vector Git
+  blob scans by the existing Layer A lexer. The tool does not edit either
+  component. It requires exactly twelve named sibling repositories, resolves
+  topology from the selected seed's pins/manifests/registry graph, verifies
+  every reached repository against the published vector, and scans all vector
+  repositories at their exact commits. A Gitlink is scanned only through a
+  reached vector child whose selected commit equals the Gitlink object.
+- **Commands** (run from a Main checkout containing the tool at the selected
+  Main commit; reports and the published vector must be outside the clones):
+
+  ```sh
+  python3.11 -B -S -m unittest -v tests.test_cbz_layer_a_federation_scan
+  python3.11 -B -O -S -m unittest -v tests.test_cbz_layer_a_federation_scan
+  python3.11 -B -S tools/cbz/layer_a_federation_scan_selftest.py
+  python3.11 -B -O -S tools/cbz/layer_a_federation_scan_selftest.py
+  python3.11 -B -S tools/cbz/layer_a_federation_scan.py \
+    --root "$CBZ_ROOT" --vector "$CBZ_VECTOR" \
+    --seed d6g8k5htny-coder/Universal-Law-Workspace \
+    --json "$CBZ_EVIDENCE/g1-layer-a.json"
+  ```
+
+- **Self-verification:** the ten synthetic Git-federation tests exercise a
+  clean 12-repository graph, exact child scans, a Layer A violation in a
+  reached child, mismatched HEAD, missing child, malformed vector, duplicate
+  JSON keys, crawler BLOCK propagation, selected-tool source mismatch, and
+  evidence/vector placement. The mutation self-test has one whitespace-only
+  truth-preserving control and eight independently designated false controls;
+  only selected assertion failures count as refutations. Survivors and invalid
+  executions are separate outcomes. Run both test and mutation suites normally
+  and optimized.
+- **Output/status:** reports bind vector bytes, repository commit/tree IDs,
+  crawler findings, every scanned Lean blob and the three selected Main tool
+  hashes. `COMPONENT_COMPLETE_REVIEW_REQUIRED` is not a gate PASS. Missing or
+  inconsistent topology, unsupported blobs, scanner violations, or source
+  drift block the component. Existing reports are never overwritten.
+- **Scope and G0–G11 binding:** this discharges only the mechanical dynamic
+  topology plus pinned-blob scanning portion of G1. It cannot perform semantic
+  mathematical review, interpret A3 findings, elaborate Lean, execute kernel
+  gates, or establish the complete declared G1 domain. It reports
+  `G1_COMPONENT_ONLY`, `semantic_mathematical_review=NOT_PERFORMED`, and
+  `final_g0_g11=NOT_CLAIMED`. G0 and G2–G11 remain separately bound to their
+  registered procedures and the one final exact-vector federation run remains
+  mandatory. No theorem, scientific, or CBZ-0 status follows.
+
 ## Empirical statement check (G12 component)
 
 - **Purpose:** exact-arithmetic sampled checks for registered Lean statement

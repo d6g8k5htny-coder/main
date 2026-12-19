@@ -1316,3 +1316,26 @@ and all six/39 control outcomes remain required on the current source.
 ## Read-only Pages predecessor observation — 10 November 2026
 
 The temporary read-only workflow retained at `cbz/evidence/pages-predecessor-read-20261110/successful-workflow.yml.txt` records the exact pinned checkout, source identity and `python3 -I -B -S` invocation. Its successful job matched the three public files to the previous observed receipt and compared the prepared ref before/after; the initial import failure is retained separately. The fresh Pages status was empty, so this bounded observation neither authorizes recovery nor proves cancellation. The temporary active workflow was removed; logs and sanitized results are retained alongside the workflow source.
+
+## Pin-aware Layer A composition — G1 component boundary
+
+`tools/cbz/layer_a_federation_scan.py` composes the dynamic root/child graph
+from `tools/cbz_drift/crawl.py` with exact-commit Lean blob scanning from
+`tools/cbz/layer_a_scan.py`. It requires a published 12-repository vector,
+direct sibling clones with matching origin names and exact HEAD commits, a
+complete seed-reachable graph, duplicate-key-free strict JSON, and a new
+external report destination. Every Gitlink must be represented by a discovered
+edge to one vector child at the same object ID. The crawler's BLOCK findings,
+missing children, unsupported Git entries, non-UTF-8 Lean blobs, scanner
+violations, and selected-source mismatches fail closed. Reports retain the
+vector digest, repository commit/tree identities, dynamic graph and per-blob
+findings. Exact normal/optimized unit and adverse mutation commands are in
+[TOOLING](TOOLING.md#pin-aware-layer-a-source-composition-g1-component).
+
+Qualification is limited to the mechanical topology-to-source-scan
+composition. `G1_COMPONENT_ONLY` does not mean G1 PASS: A3 and semantic
+mathematical review, full declared-domain reconciliation, the remaining G0 and
+G2–G11 work, and one common exact-vector federation run remain open. Reports
+explicitly say `semantic_mathematical_review=NOT_PERFORMED`,
+`final_g0_g11=NOT_CLAIMED`, and `scientific_effect=NONE`. The tool does not
+elaborate Lean, prove a bound, or change a proof disposition.
